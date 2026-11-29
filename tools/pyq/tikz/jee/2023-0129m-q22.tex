@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small]
+\draw (0,0) -- (4.2,0); \fill (0,0) circle (1.4pt) node[above]{$S$}; \fill (4.2,0) circle (1.4pt) node[right]{$O$};
+\foreach \x/\l in {1/P_1,2.2/P_2,3.3/P_3} { \draw[thick] (\x,0) ellipse (0.28 and 0.6); \node[below] at (\x,-0.6) {$\l$}; }
+\draw (1,-0.5) -- (1,0.5); \draw (2.2,0) -- ++(60:0.5) (2.2,0) -- ++(240:0.5); \node at (2.45,0.75) {\scriptsize $60^\circ$};
+\draw[hid] (3.3,0) -- (3.3,0.55); \node at (3.5,0.75) {\scriptsize $90^\circ$};
+\begin{scope}[shift={(5.2,0)}] \draw[vec] (0,0) -- (0,0.6) node[above]{\scriptsize $z$}; \draw[vec] (0,0) -- (0.6,0) node[right]{\scriptsize $y$}; \draw[vec] (0,0) -- (-0.35,-0.35) node[below]{\scriptsize $x$}; \end{scope}
+\end{tikzpicture}

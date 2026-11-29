@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.6cm}
+\draw (0,1) to[R,l={$40\,\Omega$}] (1.6,1) -- (1.6,0) -- (1.1,0) to[sV] (0.5,0) -- (0,0) -- (0,1); \node at (0.8,-0.55) {$220$ V, $50$ Hz}; \node at (0.8,-0.95) {(a)};
+\begin{scope}[xshift=2.6cm]
+\draw (0,1) to[R,l={$40\,\Omega$}] (1.0,1) to[L,l={$50$ mH}] (2.0,1) to[C,l={$0.5\,\mu$F}] (2.8,1) -- (2.8,0) -- (1.7,0) to[sV] (1.1,0) -- (0,0) -- (0,1); \node at (1.4,-0.55) {$220$ V, $50$ Hz}; \node at (1.4,-0.95) {(b)};
+\end{scope}
+\end{tikzpicture}
