@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.6cm}
+\draw (0,2) to[R,l=$2\,\Omega$] (1.4,2) -- (2.4,2); \node[above] at (1.7,2) {$I_3$}; \draw[vec] (1.4,2) -- (1.6,2);
+\draw (0,0) to[R,l_=$2\,\Omega$] (2.4,0); \draw (0,0) -- (0,2);
+\draw (1.4,2) to[R,l=$1\,\Omega$] (1.4,1) to[R,l=$1\,\Omega$] (1.4,0);
+\draw (0,1) to[R,l_=$1\,\Omega$] (0.6,1) to[battery1,l_=$5$ V] (1.0,1) -- (1.4,1); \node[above] at (0.15,1.05) {\scriptsize $I_2$}; \draw[vec] (0.35,1.25) -- (0.05,1.25);
+\draw (2.4,0) to[battery1,l_=$2$ V] (2.4,2); \draw[vec] (2.8,1.5) -- (2.8,1.85) node[right]{$I_1$}; \draw[vec] (2.8,0.2) -- (2.8,0.55) node[right]{$I_1$};
+\end{tikzpicture}
