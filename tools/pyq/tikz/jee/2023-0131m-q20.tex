@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small]
+\fill[ground] (-0.15,0) rectangle (0,1.0); \draw (0,0) -- (0,1.0); \fill[ground] (4.4,0) rectangle (4.55,1.0); \draw (4.4,0) -- (4.4,1.0);
+\fill[ground] (0,-0.15) rectangle (4.4,0); \draw (0,0) -- (4.4,0);
+\draw[spring] (0,0.3) -- (1.8,0.3) node[pos=0.5,above=4pt]{$K$}; \draw[block,pattern=north east lines] (1.8,0) rectangle (2.6,0.6); \node[above] at (2.2,0.6) {$M$}; \draw[spring] (2.6,0.3) -- (4.4,0.3) node[pos=0.5,above=4pt]{$K$};
+\end{tikzpicture}
