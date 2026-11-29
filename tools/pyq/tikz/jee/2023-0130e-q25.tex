@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\scriptsize,x={(1cm,0cm)},y={(0.45cm,0.35cm)},z={(0cm,0.7cm)}]
+\draw[vec] (0,0,0) -- (2.0,0,0) node[right]{\small $x$}; \draw[vec] (0,0,0) -- (0,2.8,0) node[above]{\small $y$}; \draw[vec] (0,0,0) -- (0,0,3.6) node[above]{\small $z$};
+\draw (1,0,0) -- (1,2,0) -- (0,2,0); \draw[hid] (0,2,0) -- (0,2,3);
+\draw (0,0,3) -- (1,0,3) -- (1,2,3) -- (0,2,3) -- cycle; \draw (1,0,0) -- (1,0,3) (1,2,0) -- (1,2,3);
+\node[left] at (0,0,3) {$(0,0,3)$}; \node[left] at (0,2,0) {$(0,2,0)$}; \node[below] at (1,0,0) {$(1,0,0)$}; \node[below left] at (0,0,0) {$O$};
+\end{tikzpicture}

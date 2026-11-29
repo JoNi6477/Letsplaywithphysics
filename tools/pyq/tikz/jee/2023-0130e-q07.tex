@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.55cm}
+\coordinate (TL) at (0,1); \coordinate (TR) at (2,1); \coordinate (BL) at (0,-1); \coordinate (BR) at (2,-1); \coordinate (C) at (1,0);
+\draw (TL) -- (BL) (TR) -- (BR); \draw (-0.4,0) node[circ]{} node[left]{\small $A$} -- (0,0); \draw (2,0) -- (2.4,0) node[circ]{} node[right]{\small $B$};
+\draw (TL) to[R,l={$1.5\,\Omega$}] (1,1.8) to[R,l={$0.5\,\Omega$}] (TR); \draw (BL) to[R,l_={$1\,\Omega$}] (1,-1.8) to[R,l_={$1\,\Omega$}] (BR);
+\draw (TL) to[R,l={$12\,\Omega$}] (TR); \draw (BL) to[R,l_={$6\,\Omega$}] (BR);
+\draw (TL) to[R,l_={$8\,\Omega$}] (C) to[R,l_={$6\,\Omega$}] (BR); \draw (TR) to[R,l={$4\,\Omega$}] (C) to[R,l={$2\,\Omega$}] (BL); \fill (C) circle (1.2pt);
+\end{tikzpicture}
