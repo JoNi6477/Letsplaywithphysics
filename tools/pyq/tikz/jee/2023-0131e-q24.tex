@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.5cm}
+\coordinate (A) at (0,0); \coordinate (B) at (2,2); \coordinate (C) at (4,0); \coordinate (Dd) at (2,-2);
+\draw (A) to[R,l={$2\,\Omega$}] (B) -- (C); \draw (A) to[R,l_={$10\,\Omega$}] (Dd) to[R,l_={$2\,\Omega$}] (C);
+\begin{scope}[shift={(B)},rotate=-45]
+\draw (0.35,0) -- (0.35,1.1) to[R,l={$2\,\Omega$}] (1.45,1.1) to[C,l={$1\,\mu$F}] (2.5,1.1) -- (2.5,0);
+\draw (1.45,1.1) to[C,l_={$1\,\mu$F}] (1.45,0.55) to[R,l_={$1\,\Omega$}] (1.45,0);
+\fill (0.35,0) circle (1pt) (2.5,0) circle (1pt) (1.45,0) circle (1pt) (1.45,1.1) circle (1pt);
+\end{scope}
+\foreach \pt/\pos/\l in {A/left/A,B/above left/B,C/right/C,Dd/below/D} \node[\pos] at (\pt) {\small $\l$};
+\draw (A) -- (0,-2.6) -- (1.8,-2.6) to[battery1,l_={$6$ V}] (2.2,-2.6) -- (4.4,-2.6) -- (4.4,0) -- (C);
+\end{tikzpicture}
