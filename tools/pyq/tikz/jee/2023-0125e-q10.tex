@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small]
+\draw (0,0) -- (2.8,0) node[below,pos=0.5,yshift=-6pt]{Temperature ($^\circ$Q)}; \draw (0,0) -- (0,2.4); \node[rotate=90] at (-0.85,1.2) {Temperature ($^\circ$P)};
+\draw[thick,acc] (0,0.3) -- (2.2,2.1); \draw[hid] (0,2.1) node[left]{\scriptsize $180$} -- (2.2,2.1) -- (2.2,0.3); \node[left] at (0,0.3) {\scriptsize $30$};
+\draw[<->] (2.45,0.3) -- node[right]{\scriptsize $\Delta t_P = 150^\circ$} (2.45,2.1); \draw[<->] (0,0.15) -- node[fill=white,inner sep=1pt]{\scriptsize $\Delta t_Q = 100^\circ$} (2.2,0.15);
+\end{tikzpicture}

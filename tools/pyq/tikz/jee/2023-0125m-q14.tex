@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small]
+\fill[ground] (-0.15,-1.6) rectangle (0,1.5); \draw (0,-1.6) -- (0,1.5); \node[left] at (-0.2,-1.4) {Wall};
+\draw (0,0.1) rectangle (2.6,-0.1); \fill (0,0) circle (1.3pt) node[left]{$C$} (0,1.2) circle (1.3pt) node[left]{$A$};
+\draw (0,1.2) -- (1.56,0); \fill (1.56,0) circle (1.3pt); \node[above right] at (1.56,0.05) {$B$}; \node[right] at (2.6,0) {$D$};
+\draw (1.2,0.28) arc[start angle=143,end angle=180,radius=0.45]; \node at (0.95,0.35) {\scriptsize $30^\circ$};
+\draw (2.6,-0.1) -- (2.6,-1.0); \draw[block] (2.3,-1.0) rectangle node{\scriptsize $8$ kg} (2.9,-1.4);
+\draw[hid] (1.56,0) -- (1.56,-0.45); \draw[<->] (0,-0.4) -- node[below]{$60$ cm} (1.56,-0.4); \draw[<->] (1.56,-0.4) -- node[below,xshift=-3pt]{$40$ cm} (2.6,-0.4);
+\end{tikzpicture}
