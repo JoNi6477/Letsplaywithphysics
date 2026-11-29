@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x in {-1.4,-1.0,...,1.5} \foreach \y in {-1.4,-1.0,...,1.5} \node[text=ink!45] at (\x,\y) {\tiny $\times$};
+\draw[thick,fill=white,fill opacity=0.6] (0,0) circle (1.1); \draw[very thick] (0,0) -- (45:1.1); \fill (0,0) circle (1.5pt); \node[below] at (0.1,-0.05) {$L$};
+\draw[vec] (60:1.35) arc[start angle=60,end angle=25,radius=1.35]; \node at (52:1.6) {$\omega$}; \node[right] at (0.6,-1.6) {$\vec B$ (into page)};
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=0.45cm,y=0.22cm]
+\draw[vec] (0,0) -- (11.5,0) node[right]{$t$ (s)}; \draw[vec] (0,-7) -- (0,10) node[above]{$v$ (m s$^{-1}$)};
+\foreach \y in {-6,-4,-2,2,4,6,8} { \draw (-0.15,\y) -- (0.15,\y); \node[left] at (0,\y) {\scriptsize $\y$}; }
+\foreach \x in {2,4,6,8,10} \node[below right] at (\x,0) {\scriptsize $\x$};
+\draw[thick,acc] (0,8) -- (2,8) -- (2,-4) -- (4,-4) -- (4,4) -- (8,4) -- (8,-4) -- (10,-4) -- (10,0);
+\end{tikzpicture}

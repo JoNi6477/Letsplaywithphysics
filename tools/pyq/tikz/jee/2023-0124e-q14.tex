@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small]
+\draw (-2.2,0) -- (2.2,0); \draw[thick] (1.9,0) arc[start angle=0,end angle=180,radius=1.9]; \draw[thick] (1.3,0) arc[start angle=0,end angle=180,radius=1.3];
+\foreach \a in {15,40,...,170} { \node at (\a:2.12) {\scriptsize $+$}; \node at (\a:1.52) {\scriptsize $+$}; }
+\fill (0,0) circle (1.4pt) node[below]{$O$}; \draw[vec] (0,0) -- (35:1.3) node[pos=0.7,below right]{$R_1$}; \draw[vec] (0,0) -- (75:1.9) node[pos=0.75,left]{$R_2$};
+\node at (100:1.05) {$\lambda$}; \node at (100:2.35) {$\lambda$};
+\end{tikzpicture}
