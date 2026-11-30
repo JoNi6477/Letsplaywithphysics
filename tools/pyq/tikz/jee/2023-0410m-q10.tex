@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.55cm}
+\coordinate (a) at (0,0); \coordinate (b) at (3,0); \coordinate (t) at (1.5,2.6); \coordinate (c) at (1.5,0.87);
+\draw (a) to[R,l={$4\,\Omega$}] (t) to[R,l={$4\,\Omega$}] (b); \draw (a) to[R,l_={$16\,\Omega$}] (b);
+\draw (t) to[R,l={$4\,\Omega$}] (c); \draw (a) to[R,l_={$4\,\Omega$}] (c) to[R,l_={$4\,\Omega$}] (b);
+\fill (a) circle (1.4pt) node[left]{\small $a$} (b) circle (1.4pt) node[right]{\small $b$} (t) circle (1.2pt) (c) circle (1.2pt);
+\end{tikzpicture}
