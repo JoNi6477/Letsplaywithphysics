@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small,x=0.45cm,y=0.18cm]
+\draw[vec] (0,0) -- (6.5,0) node[right]{\scriptsize $t$ (s)}; \draw[vec] (0,0) -- (0,12) node[above]{\scriptsize $B$ (mT)};
+\foreach \x in {1,...,5} \node[below] at (\x,0) {\tiny \x}; \foreach \y in {2,4,...,10} \node[left] at (0,\y) {\tiny \y}; \node[below left] at (0,0) {\tiny 0};
+\draw[thick,acc] (0,0) -- (5.6,11.2); \foreach \x in {1,2,3,4,5} \draw[hid] (\x,0) -- (\x,2*\x) -- (0,2*\x);
+\end{tikzpicture}

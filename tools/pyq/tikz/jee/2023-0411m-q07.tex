@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\node[nor port,scale=0.7] (g1) at (0,0.45) {}; \node[nor port,scale=0.7] (g2) at (0,-0.45) {}; \node[nor port,scale=0.7] (g3) at (1.4,0) {};
+\draw (g1.in 1) -- (g1.in 2); \draw ($(g1.in 1)!0.5!(g1.in 2)$) -- ++(-0.5,0) node[left]{$A$};
+\draw (g2.in 1) -- (g2.in 2); \draw ($(g2.in 1)!0.5!(g2.in 2)$) -- ++(-0.5,0) node[left]{$B$};
+\draw (g1.out) -| ($(g3.in 1)+(-0.2,0)$) -- (g3.in 1); \draw (g2.out) -| ($(g3.in 2)+(-0.2,0)$) -- (g3.in 2); \draw (g3.out) -- ++(0.3,0) node[right]{$Y$};
+\end{tikzpicture}

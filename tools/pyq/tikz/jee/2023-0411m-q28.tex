@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.6cm}
+\draw (0,0) -- (0,1.6) -- (0.8,1.6) to[battery1,l={$4$ V},a={$r_1 = 0.5\,\Omega$}] (1.2,1.6) -- (2.2,1.6) to[battery1,l={$8$ V},a={$r_2 = 1\,\Omega$},invert] (2.6,1.6) -- (3.8,1.6) -- (3.8,0);
+\draw (0,0) to[R,l_={$4.5\,\Omega$}] (1.9,0) -- (2.1,0); \draw (2.1,0.35) -- (2.1,-0.35); \draw (2.1,0.35) to[R,l={$3\,\Omega$}] (3.5,0.35); \draw (2.1,-0.35) to[R,l_={$6\,\Omega$}] (3.5,-0.35); \draw (3.5,0.35) -- (3.5,-0.35); \draw (3.5,0) -- (3.8,0);
+\end{tikzpicture}
