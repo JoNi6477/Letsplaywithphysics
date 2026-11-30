@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\draw (-0.6,1.4) node[left]{$P$} to[short,o-] (0.6,1.4);
+\draw (0.6,1.4) -- (0.6,2.4) to[R,l=$4\,\Omega$] (2.6,2.4) -- (2.6,1.4); \draw (0.6,1.4) to[R,l_=$3\,\Omega$] (2.6,1.4);
+\draw (2.6,1.9) -- (4.6,1.9) -- (4.6,0); \draw (4.6,1.0) to[short,-o] (5.2,1.0) node[right]{$M$};
+\draw (0.6,1.4) -- (0.6,0) to[R,l=$0.5\,\Omega$] (2.2,0); \draw (0.6,0) -- (0.6,-1) to[R,l_=$0.5\,\Omega$] (2.2,-1) -- (2.2,0);
+\draw (2.2,0) -- (2.9,0) to[R,l=$1\,\Omega$] (4.6,0); \fill (2.55,0) circle (1.8pt) node[below]{$N$};
+\end{tikzpicture}

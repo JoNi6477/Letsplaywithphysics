@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw[hid] (0,0) -- (4,0);
+\draw[line width=1pt] (4,0) arc (0:180:1.5);
+\foreach \x/\n in {0/A,1/C,2.5/B,4/D} {\fill (\x,0) circle (2pt); \node[below] at (\x,0) {$\n$};}
+\node[above] at (2.5,1.5) {$R$};
+\end{tikzpicture}

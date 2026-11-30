@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small]
+\node[nor port] (g1) at (1.4,0) {}; \node[nand port] (g2) at (3.4,0) {}; \node[not port] (g3) at (5.2,0) {};
+\draw (g1.in 1) -- ++(-0.6,0) node[left]{$A$}; \draw (g1.in 2) -- ++(-0.6,0) node[left]{$B$};
+\draw (g2.in 1) -- (g2.in 2); \draw (g1.out) -- ($(g2.in 1)!0.5!(g2.in 2)$);
+\draw (g2.out) -- (g3.in); \draw (g3.out) -- ++(0.5,0) node[right]{$Y$};
+\node[above] at (1.4,0.55) {NOR}; \node[above] at (3.4,0.55) {NAND}; \node[above] at (5.2,0.55) {NOT};
+\end{tikzpicture}

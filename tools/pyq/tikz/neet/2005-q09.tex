@@ -1,0 +1,7 @@
+\begin{tikzpicture}[xscale=0.6,yscale=0.55]
+\draw[->] (0,0) -- (7.8,0) node[right]{$x$ (m)}; \draw[->] (0,0) -- (0,4) node[above]{$F$ (N)};
+\foreach \x in {1,...,7} {\draw (\x,0.1) -- (\x,-0.1) node[below]{\small \x};}
+\foreach \y in {1,2,3} {\draw (0.1,\y) -- (-0.1,\y) node[left]{\small \y};}
+\node[below left] at (0,0) {\small 0};
+\draw[acc,line width=1.1pt] (0,3) -- (3,3) -- (6,0); \draw[hid] (3,3) -- (3,0);
+\end{tikzpicture}
