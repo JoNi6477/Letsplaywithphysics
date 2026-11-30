@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=0.7cm,y=0.007cm]
+\draw[vec] (0,0) -- (5,0) node[right]{\scriptsize $V$ (m$^3$)}; \draw[vec] (0,0) -- (0,470) node[above]{\scriptsize $P$ (Pa)};
+\draw[hid] (0,400) node[left]{\scriptsize 400} -- (2,400); \draw[hid] (0,100) node[left]{\scriptsize 100} -- (2,100); \draw[hid] (2,0) node[below]{\scriptsize 2} -- (2,100); \draw[hid] (4,0) node[below]{\scriptsize 4} -- (4,100);
+\draw[thick,acc,postaction={decorate},decoration={markings,mark=at position 0.12 with {\arrow{>}},mark=at position 0.55 with {\arrow{>}},mark=at position 0.88 with {\arrow{>}}}] (2,100) -- (2,400) -- (4,100) -- cycle;
+\node[above] at (2,400) {$D$}; \node[right] at (4,100) {$E$}; \node[below left] at (2,100) {$C$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.55cm}
+\coordinate (L) at (0,0); \coordinate (A) at (1.3,1.3); \coordinate (R) at (2.6,0); \coordinate (B) at (1.3,-1.3);
+\draw (L) to[R,l={$2\,\Omega$}] (A) to[R,l={$4\,\Omega$}] (R); \draw (L) to[R,l_={$4\,\Omega$}] (B) to[R,l_={$2\,\Omega$}] (R);
+\fill (A) circle (1.3pt) node[above]{\small $A$} (B) circle (1.3pt) node[below]{\small $B$};
+\draw (L) -- (0,-1.9) -- (1.1,-1.9) to[battery1,l_={$9$ V}] (1.5,-1.9) -- (2.6,-1.9) -- (R);
+\end{tikzpicture}
