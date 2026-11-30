@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.6cm}
+\coordinate (T) at (2.4,1.4); \coordinate (L) at (1.2,0); \coordinate (R) at (3.6,0); \coordinate (Bt) at (2.4,-1.4);
+\draw (T) to[R,l_={$3\,\Omega$}] (L) to[R,l_={$9\,\Omega$}] (Bt) to[R,l_={$2\,\Omega$}] (R) to[R,l_={$4\,\Omega$}] (T);
+\draw (L) to[C,l={$6\,\mu$F}] (R);
+\draw (T) -- (0,1.4) to[battery1,l_={$12$ V}] (0,-1.4) -- (Bt);
+\end{tikzpicture}
