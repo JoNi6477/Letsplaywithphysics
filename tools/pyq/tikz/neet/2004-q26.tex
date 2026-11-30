@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\coordinate (C) at (0,3.8); \coordinate (D) at (-2.6,0); \coordinate (E) at (2.6,0); \coordinate (F) at (0,1.9);
+\draw (D) to[R] (C) to[R] (E); \draw (D) to[R] (E); \draw (C) to[R] (F); \draw (D) to[R] (F);
+\draw (F) -- (0,1.2); \fill (0,1.2) circle (1.6pt) node[below]{$A$};
+\draw (E) -- (0.9,0.9); \fill (0.9,0.9) circle (1.6pt) node[below]{$B$};
+\node[above] at (C) {$C$}; \node[left] at (D) {$D$}; \node[right] at (E) {$E$}; \node[right] at (F) {$F$};
+\node at (-1.65,2.15) {$R$}; \node at (1.65,2.15) {$R$}; \node at (0.4,2.85) {$R$}; \node at (-1.0,0.65) {$R$}; \node at (0,-0.45) {$R$};
+\end{tikzpicture}

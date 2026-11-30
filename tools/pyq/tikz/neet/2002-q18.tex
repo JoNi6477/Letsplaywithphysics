@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\fill[ground] (-1.6,0) rectangle (1.6,0.22); \draw (-1.6,0) -- (1.6,0);
+\draw (-0.7,0) -- (-0.7,-0.3); \draw[spring] (-0.7,-0.3) -- (-0.7,-1.8); \draw (-0.7,-1.8) -- (-0.7,-2.1);
+\draw (0.7,0) -- (0.7,-0.3); \draw[spring] (0.7,-0.3) -- (0.7,-1.8); \draw (0.7,-1.8) -- (0.7,-2.1);
+\node[left=7pt] at (-0.7,-1.05) {$k_1$}; \node[right=7pt] at (0.7,-1.05) {$k_2$};
+\draw[block] (-1.4,-2.1) rectangle (1.4,-2.8); \node at (0,-2.45) {$m$};
+\end{tikzpicture}
