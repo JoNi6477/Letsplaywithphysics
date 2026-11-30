@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=0.17cm,y=0.06cm]
+\draw[vec] (0,0) -- (30,0) node[right]{\scriptsize $t$ (s)}; \draw[vec] (0,-24) -- (0,26) node[above]{\scriptsize $v$ (m/s)};
+\foreach \y in {10,20,-20} \node[left] at (0,\y) {\tiny \y}; \foreach \x in {5,10,15,20,25} \node[above right] at (\x,0) {\tiny \x};
+\draw[thick,acc] (0,0) -- (5,10) -- (10,10) -- (15,20) -- (25,-20);
+\draw[hid] (0,10) -- (10,10); \draw[hid] (0,20) -- (15,20) -- (15,0); \draw[hid] (5,10) -- (5,0); \draw[hid] (10,10) -- (10,0); \draw[hid] (0,-20) -- (25,-20) -- (25,0);
+\end{tikzpicture}

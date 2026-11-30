@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.55cm}
+\draw (0,0) -- (0,2.4); \draw (3.2,0) -- (3.2,2.4);
+\draw (0,2.4) to[empty diode,l={$D_1$}] (1.2,2.4) to[R,l={$125\,\Omega$}] (3.2,2.4); \node[above] at (0.15,2.45) {$I_4$};
+\draw (1.2,1.7) to[empty diode,l_={$D_2$}] (0,1.7); \draw (1.2,1.7) to[R,l={$125\,\Omega$}] (3.2,1.7); \node[above] at (0.15,1.75) {$I_3$};
+\draw (0,1.0) to[empty diode,l={$D_3$}] (1.2,1.0) to[R,l={$125\,\Omega$}] (3.2,1.0); \node[above] at (0.15,1.05) {$I_2$};
+\draw (0,0) -- (1.0,0) to[battery1,l_={$5$ V}] (1.4,0) to[R,l_={$25\,\Omega$}] (3.2,0); \draw[vec] (-0.2,0.3) -- (-0.2,0.7) node[left]{$I_1$};
+\end{tikzpicture}

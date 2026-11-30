@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small]
+\draw[vec] (0,0) -- (3.0,0) node[below]{$V$}; \draw[vec] (0,0) -- (0,2.4) node[left]{$P$};
+\draw[thick,acc] plot[domain=0.109:2.6,samples=50] (\x,{0.25/\x}); \node[above right,inner sep=1pt] at (0.500,0.500) {\scriptsize $T_3$};
+\draw[thick,acc] plot[domain=0.283:2.6,samples=50] (\x,{0.65/\x}); \node[above right,inner sep=1pt] at (0.806,0.806) {\scriptsize $T_2$};
+\draw[thick,acc] plot[domain=0.457:2.6,samples=50] (\x,{1.05/\x}); \node[above right,inner sep=1pt] at (1.025,1.025) {\scriptsize $T_1$};
+\end{tikzpicture}

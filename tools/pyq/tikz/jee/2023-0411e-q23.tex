@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small,x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.5cm,-0.4cm)}]
+\draw[vec] (0,0,0) -- (3,0,0) node[right]{$X$}; \draw[vec] (0,0,0) -- (0,2.6,0) node[above]{$Y$}; \draw[vec] (0,0,0) -- (0,0,2.2) node[below left]{$Z$};
+\begin{scope}[shift={(1,0.6,0)}]
+\draw (0,0,0.8) -- (0.8,0,0.8) -- (0.8,0.8,0.8) -- (0,0.8,0.8) -- cycle; \draw (0,0.8,0.8) -- (0,0.8,0) -- (0.8,0.8,0) -- (0.8,0.8,0.8) (0.8,0.8,0) -- (0.8,0,0) -- (0.8,0,0.8);
+\draw[hid] (0,0,0.8) -- (0,0,0) -- (0.8,0,0) (0,0,0) -- (0,0.8,0);
+\end{scope}
+\draw[vec] (1.4,1.6,0) -- (1.4,2.1,0) node[right]{$\vec v$}; \draw[vec] (1.9,-0.3,0) -- (1.9,-0.3,0.8) node[right]{$\vec B$};
+\end{tikzpicture}

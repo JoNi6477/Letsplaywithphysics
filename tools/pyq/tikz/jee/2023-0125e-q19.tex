@@ -1,0 +1,4 @@
+\begin{tikzpicture}[font=\small]
+\foreach \n/\y/\e in {1/2.4/0.0,2/1.9/-2.2,3/1.4/-5.2,4/0.4/-10.0} { \draw (0,\y) node[left]{\scriptsize \n} -- (2.4,\y) node[right]{\scriptsize $\e$ eV}; }
+\draw[vec] (0.5,2.4) node[above]{$A$} -- (0.5,1.9); \draw[vec] (0.95,2.4) node[above]{$B$} -- (0.95,1.4); \draw[vec] (1.4,1.9) node[above]{$C$} -- (1.4,1.4); \draw[vec] (1.95,2.4) node[above]{$D$} -- (1.95,0.4);
+\end{tikzpicture}

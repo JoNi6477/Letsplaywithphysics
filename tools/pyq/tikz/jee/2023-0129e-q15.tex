@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\node[and port] (a1) at (3.3,0.7) {}; \node[and port] (a2) at (3.3,-0.7) {}; \node[or port] (o) at (5.1,0) {};
+\node[not port,scale=0.45] (na) at (1.6,0 |- a1.in 1) {}; \node[not port,scale=0.45] (nb) at (1.6,0 |- a2.in 2) {};
+\draw (na.in) -- ++(-0.9,0) node[left]{$A$}; \draw (nb.in) -- ++(-0.9,0) node[left]{$B$};
+\draw (na.out) -- (a1.in 1); \draw (nb.out) -- (a2.in 2);
+\draw (0.9,0 |- na.in) coordinate (ja) -- (a2.in 1); \draw (0.9,0 |- nb.in) coordinate (jb) -- (a1.in 2); \fill (ja) circle (1.2pt) (jb) circle (1.2pt);
+\draw (a1.out) -| ($(o.in 1)+(-0.3,0)$) -- (o.in 1); \draw (a2.out) -| ($(o.in 2)+(-0.3,0)$) -- (o.in 2); \draw (o.out) -- ++(0.4,0) node[right]{$X$};
+\end{tikzpicture}

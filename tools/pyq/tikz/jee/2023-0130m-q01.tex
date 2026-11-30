@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small]
+\fill[ink!12] (0,0) rectangle (2.4,1.2); \foreach \x in {0.3,0.9,1.5,2.1} \foreach \y in {0.25,0.65,1.0} { \draw (\x,\y) circle (0.06); \fill (\x,\y) circle (0.02); }
+\node[right] at (2.5,0.8) {$\vec B$ (out)};
+\draw[thick] (0.6,0.5) rectangle (1.8,-0.6); \draw (1.8,-0.05) to[battery1,l=$V$] (1.8,-0.45);
+\draw (1.2,-0.6) -- (1.2,-1.0); \draw (1.2,-1.0) -- (0.95,-1.4) -- (1.45,-1.4) -- cycle; \node at (1.2,-1.25) {\scriptsize $m$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.6cm}
+\draw (-0.4,0) node[ocirc]{} node[left]{$A$} -- (0,0) to[R,l_={$20$ k$\Omega$}] (1.2,0) to[R,l={$20$ k$\Omega$}] (2.4,0) to[R,l={$10$ k$\Omega$}] (3.6,0) -- (4.0,0) node[ocirc]{} node[right]{$B$};
+\draw (0,0) -- (0,0.7) -- (2.4,0.7) -- (2.4,0); \draw (1.2,0) -- (1.2,-0.7) -- (3.6,-0.7) -- (3.6,0);
+\node[above left] at (1.2,0) {\scriptsize $C$}; \node[below right] at (2.4,0) {\scriptsize $D$};
+\fill (0,0) circle (1.2pt) (1.2,0) circle (1.2pt) (2.4,0) circle (1.2pt) (3.6,0) circle (1.2pt);
+\end{tikzpicture}

@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small,x=0.32cm,y=0.5cm]
+\draw[vec] (0,0) -- (11.5,0) node[right]{$\nu$}; \draw[vec] (0,0) -- (0,3.8) node[above]{\scriptsize $V_0$ (volt)};
+\foreach \x in {1,...,10} \draw (\x,0) -- (\x,-0.12) node[below]{\tiny \x}; \foreach \y in {1,2,3} \draw (0,\y) -- (-0.2,\y) node[left]{\tiny \y};
+\node[below] at (5.5,-0.8) {\scriptsize $\nu$ ($\times10^{14}$ Hz)}; \draw[thick,acc] (5,0) -- (10,2.4);
+\end{tikzpicture}

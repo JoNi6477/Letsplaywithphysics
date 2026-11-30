@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small]
+\coordinate (L) at (0,0); \coordinate (R) at (4.2,0); \coordinate (T) at (1.05,1.82);
+\draw[thick] (L) -- (R) -- (T) -- cycle;
+\draw (T) ++(0,0.25) circle (0.2); \fill ($(T)+(0,0.25)$) circle (1pt); \node[below right] at (T) {$P$};
+\begin{scope}[shift={($(L)!0.5!(T)$)},rotate=60] \draw[block,pattern=north east lines] (-0.3,0) rectangle (0.3,0.4); \end{scope}
+\begin{scope}[shift={($(R)!0.55!(T)$)},rotate=-30] \draw[block,pattern=north east lines] (-0.3,0) rectangle (0.3,0.4); \end{scope}
+\draw ($(L)!0.5!(T)+(150:0.4)$) -- ($(T)+(150:0.2)+(0,0.25)$); \draw ($(R)!0.55!(T)+(60:0.4)$) -- ($(T)+(60:0.2)+(0,0.25)$);
+\node at ($(L)!0.5!(T)+(-0.75,0.1)$) {$4$ kg}; \node at ($(R)!0.55!(T)+(0.6,0.5)$) {$1$ kg};
+\pic[draw,angle radius=4mm,"$60^\circ$",angle eccentricity=1.9] {angle=R--L--T}; \pic[draw,angle radius=5mm,"$30^\circ$",angle eccentricity=1.8] {angle=T--R--L};
+\end{tikzpicture}

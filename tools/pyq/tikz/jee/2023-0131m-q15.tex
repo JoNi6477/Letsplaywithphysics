@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=0.014cm,y=0.032cm]
+\draw[vec] (0,0) -- (240,0) node[right]{\scriptsize $V$ (cc)}; \draw[vec] (0,0) -- (0,62) node[above]{\scriptsize $P$ (kPa)};
+\foreach \y in {10,20,30,40,50} \node[left] at (0,\y) {\tiny $\y$}; \foreach \x in {50,100,150,200} \node[below] at (\x,0) {\tiny $\x$};
+\draw[thick,acc] (200,10) -- (50,50); \draw[vec,acc] (140,26) -- (110,34); \fill (200,10) circle (1.3pt) node[right]{$A$}; \fill (50,50) circle (1.3pt) node[above right]{$B$};
+\draw[hid] (50,0) -- (50,50); \draw[hid] (200,0) -- (200,10);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.6cm}
+\coordinate (L) at (0,0); \coordinate (B) at (1.8,1.4); \coordinate (R) at (3.6,0); \coordinate (Dd) at (1.8,-1.0);
+\draw (L) -- ++(45:0.35) coordinate (l1); \draw (l1) -- ++(135:0.22) coordinate (l1a) to[R,l={$6\,\Omega$}] ($(B)+(-45:0.35)+(135:0.22)$) -- ($(B)+(-135:0.35)$); \draw (l1) -- ++(-45:0.22) to[R,l_={$3\,\Omega$}] ($(B)+(-135:0.35)+(-45:0.22)$) -- ($(B)+(-135:0.35)$);
+\draw ($(B)+(-135:0.35)$) -- (B) -- ($(B)+(-45:0.35)$) coordinate (r1);
+\draw (r1) -- ++(45:0.22) to[R,l={$x\,\Omega$}] ($(R)+(135:0.35)+(45:0.22)$) -- ($(R)+(135:0.35)$); \draw (r1) -- ++(-135:0.22) to[R,l_={$1\,\Omega$}] ($(R)+(135:0.35)+(-135:0.22)$) -- ($(R)+(135:0.35)$) -- (R);
+\draw (L) to[R,l_={$1\,\Omega$}] ($(L)!0.5!(Dd)$) to[R,l_={$2\,\Omega$}] (Dd) to[R,l_={$x\,\Omega$}] (R);
+\fill (B) circle (1.4pt) node[above]{\small $B$} (Dd) circle (1.4pt) node[below]{\small $D$};
+\draw (L) -- (0,-1.6) -- (1.6,-1.6) to[battery1] (2.0,-1.6) -- (3.6,-1.6) -- (R);
+\end{tikzpicture}

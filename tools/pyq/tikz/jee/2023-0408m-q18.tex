@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\scriptsize]
+\ctikzset{bipoles/length=0.55cm}
+\coordinate (A) at (0,0); \coordinate (B) at (1.4,1.4); \coordinate (C) at (1.4,-1.4); \coordinate (Dd) at (2.8,0);
+\draw (A) to[R,l={$6\,\Omega$}] (B) to[C,l={$C_2$}] (Dd); \draw (A) to[C,l_={$C_1$}] (C) to[R,l_={$8\,\Omega$}] (Dd);
+\draw (B) to[rmeter,t=G] (C);
+\foreach \p/\pos/\l in {A/left/A,B/above/B,C/below right/C,Dd/right/D} \node[\pos] at (\p) {\small $\l$};
+\draw (A) -- (-0.4,0) -- (-0.4,-2.0) -- (1.2,-2.0) to[battery1,l_={$4$ V}] (1.6,-2.0) -- (3.2,-2.0) -- (3.2,0) -- (Dd);
+\end{tikzpicture}

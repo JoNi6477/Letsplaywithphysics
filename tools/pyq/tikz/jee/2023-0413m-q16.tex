@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick,acc] (0.00,0.80) -- (0.80,0.80) -- (0.80,1.20) -- (1.20,1.20) -- (1.20,0.80) -- (1.60,0.80) -- (1.60,1.20) -- (2.40,1.20) -- (2.40,0.80) -- (2.80,0.80);
+\node[right] at (2.85,1.20) {\tiny 1}; \node[right] at (2.85,0.80) {\tiny 0};\node[left] at (0,1.00) {$A$};\draw[thick,acc] (0.00,0.00) -- (0.40,0.00) -- (0.40,0.40) -- (1.20,0.40) -- (1.20,0.00) -- (1.60,0.00) -- (1.60,0.40) -- (2.00,0.40) -- (2.00,0.00) -- (2.80,0.00);
+\node[right] at (2.85,0.40) {\tiny 1}; \node[right] at (2.85,0.00) {\tiny 0};\node[left] at (0,0.20) {$B$};\draw[hid,ink!50] (0.40,-0.05) -- (0.40,1.30); \node[above] at (0.40,1.30) {\tiny $t_1$};
+\draw[hid,ink!50] (0.80,-0.05) -- (0.80,1.30); \node[above] at (0.80,1.30) {\tiny $t_2$};
+\draw[hid,ink!50] (1.20,-0.05) -- (1.20,1.30); \node[above] at (1.20,1.30) {\tiny $t_3$};
+\draw[hid,ink!50] (1.60,-0.05) -- (1.60,1.30); \node[above] at (1.60,1.30) {\tiny $t_4$};
+\draw[hid,ink!50] (2.00,-0.05) -- (2.00,1.30); \node[above] at (2.00,1.30) {\tiny $t_5$};
+\draw[hid,ink!50] (2.40,-0.05) -- (2.40,1.30); \node[above] at (2.40,1.30) {\tiny $t_6$};
+\begin{scope}[shift={(-3.6,0.6)}]
+\node[nor port,scale=0.6] (g1) at (0,0.45) {}; \node[or port,scale=0.6] (g2) at (0,-0.45) {}; \node[nand port,scale=0.6] (g3) at (1.3,0) {};
+\draw (g1.in 1) -- (g1.in 2); \draw ($(g1.in 1)!0.5!(g1.in 2)$) -- ++(-0.4,0) node[left]{$A$};
+\draw (g2.in 1) -- (g2.in 2); \draw ($(g2.in 1)!0.5!(g2.in 2)$) -- ++(-0.4,0) node[left]{$B$};
+\draw (g1.out) -| ($(g3.in 1)+(-0.2,0)$) -- (g3.in 1); \draw (g2.out) -| ($(g3.in 2)+(-0.2,0)$) -- (g3.in 2); \draw (g3.out) -- ++(0.3,0) node[right]{$Y$};
+\end{scope}
+\end{tikzpicture}

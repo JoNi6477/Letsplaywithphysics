@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small]
+\ctikzset{bipoles/length=0.7cm}
+\draw (0,1.6) node[circ]{} node[left]{$A$} to[R,l=$3\,\Omega$] (1.6,1.6) to[R,l=$2\,\Omega$] (3.2,1.6) -- (4.2,1.6) to[R,l=$4\,\Omega$] (5.6,1.6) -- (5.6,0) to[R,l=$4\,\Omega$] (4.2,0) -- (0.9,0);
+\draw (0,0) node[circ]{} node[left]{$B$} to[R,l_=$6\,\Omega$] (1.6,0);
+\draw (1.6,1.6) to[R,l_=$2\,\Omega$] (1.6,0); \draw (3.2,1.6) to[R,l_=$2\,\Omega$] (3.2,0); \draw (4.2,1.6) -- (4.2,0); \fill (4.2,1.6) circle (1.5pt) (4.2,0) circle (1.5pt);
+\end{tikzpicture}
