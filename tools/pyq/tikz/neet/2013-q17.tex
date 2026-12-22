@@ -1,0 +1,10 @@
+\begin{tikzpicture}[xscale=0.42,yscale=0.42]
+\draw[->] (0,0) -- (11,0) node[right]{$V$ ($10^{-3}$ m$^3$)}; \draw[->] (0,0) -- (0,8) node[above]{$P$ ($10^5$ Pa)};
+\foreach \x in {2,4,6,8} \draw (\x,0.15) -- (\x,-0.15) node[below]{\small \x};
+\foreach \y in {1,...,7} \draw (0.15,\y) -- (-0.15,\y) node[left]{\small \y};
+\node[below left] at (0,0) {\small 0};
+\draw[acc,line width=1.1pt] (2,2) -- (7,6) -- (7,2) -- cycle;
+\draw[acc,->,line width=1pt] (2,2) -- (4.5,4); \draw[acc,->,line width=1pt] (7,6) -- (7,3.8); \draw[acc,->,line width=1pt] (7,2) -- (4.3,2);
+\draw[hid] (0,6) -- (7,6) (0,2) -- (2,2) (2,0) -- (2,2) (7,0) -- (7,2);
+\node[above left] at (2,2) {$A$}; \node[right] at (7,6) {$B$}; \node[right] at (7,2) {$C$};
+\end{tikzpicture}
