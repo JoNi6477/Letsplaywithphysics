@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw[fill=fillb] (0,0) -- (3,0) -- (0,3) -- cycle; \node[left] at (0,3) {$A$}; \node[below left] at (0,0) {$B$}; \node[below right] at (3,0) {$C$};
+\draw (0,0.3) -- (0.3,0.3) -- (0.3,0);
+\draw (2.45,0) arc (180:135:0.55); \node at (2.25,0.25) {\small $45^\circ$};
+\foreach \y/\c in {1.9/Blue,1.5/Green,1.1/Red} {\draw[->] (-1.4,\y) -- (0,\y); \node[left] at (-1.4,\y) {\small \c};}
+\end{tikzpicture}
