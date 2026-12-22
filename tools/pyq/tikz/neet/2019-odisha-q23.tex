@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\begin{scope}
+\draw[->] (0,-0.9) -- (0,0.9) node[left]{$E$}; \draw[->] (-0.4,0) -- (2,0) node[right]{$t$};
+\draw[acc,line width=1pt,domain=-0.3:1.5,samples=60] plot (\x,{0.75*cos(\x*240-60)-0.0}); \node at (-0.7,0) {(a)};
+\end{scope}
+\begin{scope}[shift={(3.4,0)}]
+\draw[->] (0,-0.9) -- (0,0.9) node[left]{$E$}; \draw[->] (0,0) -- (2,0) node[right]{$t$};
+\draw[acc,line width=1pt] (0,0.6) -- (0.5,0.6) -- (0.5,-0.4) -- (1.0,-0.4) -- (1.0,0); \node at (-0.4,0) {(b)};
+\end{scope}
+\begin{scope}[shift={(0,-2.3)}]
+\draw[->] (0,-0.9) -- (0,0.9) node[left]{$E$}; \draw[->] (0,0) -- (2,0) node[right]{$t$};
+\draw[acc,line width=1pt] (0,0) -- (0.5,0.5) -- (0.5,-0.5) -- (1.0,0); \node at (-0.4,0) {(c)};
+\end{scope}
+\begin{scope}[shift={(3.4,-2.3)}]
+\draw[->] (0,-0.9) -- (0,0.9) node[left]{$E$}; \draw[->] (0,0) -- (2,0) node[right]{$t$};
+\draw[acc,line width=1pt] (0,0) -- (0.5,0.5) -- (1.0,0) -- (1.5,-0.5) -- (1.8,-0.2); \node at (-0.4,0) {(d)};
+\end{scope}
+\end{tikzpicture}

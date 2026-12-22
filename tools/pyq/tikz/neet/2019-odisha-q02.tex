@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\draw (0,1) -- (0,2) to[R,l=$20\,\Omega$] (1.8,2) to[R,l=$30\,\Omega$] (3.6,2) -- (3.6,1);
+\draw (0,1) -- (0,0) to[R,l_=$30\,\Omega$] (1.8,0) to[R,l_=$20\,\Omega$] (3.6,0) -- (3.6,1);
+\draw (1.8,2) to[rmeter,t=V] (1.8,0);
+\draw (0,1) -- (-0.8,1) -- (-0.8,-1) -- (1.7,-1); \draw (3.6,1) -- (4.4,1) -- (4.4,-1) -- (1.9,-1);
+\draw[line width=0.9pt] (1.7,-1.3) -- (1.7,-0.7); \draw[line width=2pt] (1.9,-1.15) -- (1.9,-0.85); \node[below] at (1.8,-1.3) {$2$ V};
+\end{tikzpicture}
