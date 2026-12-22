@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\node[or port] (g1) at (1.4,1.4) {}; \node[and port] (g3) at (5.2,1.4) {}; \node[nand port] (g4) at (5.2,0) {};
+\foreach \g/\l in {g1/(i),g3/(iii),g4/(iv)} {\draw (\g.in 1) -- ++(-0.5,0); \draw (\g.in 2) -- ++(-0.5,0); \draw (\g.out) -- ++(0.4,0); \node at ($(\g.in 1)!0.5!(\g.in 2)+(-1.0,0)$) {\l};}
+\node[not port,scale=0.6] (g2) at (1.2,0) {}; \draw (g2.in) -- (0.1,0); \draw (g2.out) -- (2.5,0); \node at (-0.3,0) {(ii)};
+\end{tikzpicture}

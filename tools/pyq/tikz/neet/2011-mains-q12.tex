@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\coordinate (A) at (1.2,2.8); \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+\draw[line width=1pt] (A) -- (B) -- (C) -- cycle;
+\node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+\draw (1.2,0.12) -- (1.2,-0.12); \node[below] at (1.2,-0.1) {$D$};
+\draw ($(A)!0.5!(C)+(-0.1,-0.05)$) -- ($(A)!0.5!(C)+(0.1,0.05)$); \node[right] at ($(A)!0.5!(C)$) {$E$};
+\end{tikzpicture}

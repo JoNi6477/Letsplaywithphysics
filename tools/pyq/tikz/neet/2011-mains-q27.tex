@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(0,4.6)}] \node[left] at (-0.4,0) {(A)};
+\draw (0,0) node[below]{$+5$ V} to[short,o-] (0.3,0); \draw (1.5,0) to[D] (0.3,0); \draw (1.5,0) to[R,l=$R$] (2.8,0) -- (2.8,0.9) to[short,-o] (2.8,1.0) node[above]{$+10$ V}; \end{scope}
+\begin{scope}[shift={(0,2.9)}] \node[left] at (-0.4,0) {(B)};
+\draw (0,0) node[below]{$-10$ V} to[short,o-] (0.3,0) to[R,l=$R$] (1.5,0) to[D] (2.7,0) -- (2.8,0) -- (2.8,-0.5);
+\draw (2.55,-0.5) -- (3.05,-0.5) (2.64,-0.6) -- (2.96,-0.6) (2.73,-0.7) -- (2.87,-0.7); \end{scope}
+\begin{scope}[shift={(0,1.6)}] \node[left] at (-0.4,0) {(C)};
+\draw (0,0) node[below]{$-12$ V} to[short,o-] (0.3,0); \draw (1.5,0) to[D] (0.3,0); \draw (1.5,0) -- (2.8,0) to[R,l=$R$] (2.8,-1.1) to[short,-o] (2.8,-1.2) node[below]{$-5$ V}; \end{scope}
+\begin{scope}[shift={(0,-0.6)}] \node[left] at (-0.4,0) {(D)};
+\draw (0,-0.5) -- (0,0) -- (0.3,0) to[D] (1.5,0) -- (2.8,0) to[R,l=$R$] (2.8,-1.1) to[short,-o] (2.8,-1.2) node[below]{$+5$ V};
+\draw (-0.25,-0.5) -- (0.25,-0.5) (-0.16,-0.6) -- (0.16,-0.6) (-0.07,-0.7) -- (0.07,-0.7); \end{scope}
+\end{tikzpicture}
