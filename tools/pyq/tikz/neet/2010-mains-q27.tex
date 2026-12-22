@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small]
+\draw[fill=fillb] (1.5,4.3) rectangle (3.7,5.1); \node[align=center] at (2.6,4.7) {logic gate\\[-2pt] circuit};
+\draw (0.4,4.9) node[left]{$A$} -- (1.5,4.9); \draw (0.4,4.5) node[left]{$B$} -- (1.5,4.5); \draw (3.7,4.7) -- (4.6,4.7) node[right]{$Y$};
+\fill (0.4,4.9) circle (1.6pt) (0.4,4.5) circle (1.6pt) (4.6,4.7) circle (1.6pt);
+\foreach \y/\n in {2.8/A,1.4/B,0/Y} {\draw[hid] (0,\y) -- (5.6,\y); \node[left] at (0,\y+0.3) {$\n$};}
+\foreach \x/\t in {0.8/t_1,1.6/t_2,2.4/t_3,3.2/t_4,4.0/t_5,4.8/t_6} {\draw[hid] (\x,-0.1) -- (\x,3.6); \node[below] at (\x,-0.1) {$\t$};}
+\draw[acc,line width=1.1pt] (0,3.4) -- (0.8,3.4) -- (0.8,2.8) -- (2.4,2.8) -- (2.4,3.4) -- (4.0,3.4) -- (4.0,3.4) -- (4.8,3.4);
+\draw[acc,line width=1.1pt] (0,2.0) -- (0.8,2.0) -- (0.8,1.4) -- (1.6,1.4) -- (1.6,2.0) -- (2.4,2.0) -- (2.4,1.4) -- (3.2,1.4) -- (3.2,2.0) -- (4.0,2.0) -- (4.0,1.4) -- (4.8,1.4);
+\draw[acc,line width=1.1pt] (0,0) -- (0.8,0) -- (0.8,0.6) -- (3.2,0.6) -- (3.2,0) -- (4.0,0) -- (4.0,0.6) -- (4.8,0.6);
+\end{tikzpicture}
