@@ -36,10 +36,30 @@ create table if not exists public.questions (
   test_id   uuid not null references public.tests (id) on delete cascade,
   position  integer not null check (position > 0),
   text      text not null,
-  options   text[] not null check (cardinality(options) = 4),
-  answer    integer not null check (answer between 0 and 3),
+  kind      text not null default 'mcq',
+  options   text[] not null,
+  answer    integer not null,
   unique (test_id, position)
 );
+
+-- Two kinds of question (JEE Main has both):
+--   'mcq' — four options; answer is 0-3 for option (1)-(4).
+--   'num' — numerical value; no options; answer is the integer value.
+-- (Older databases had the 4-option rule as column checks: replace them. Safe to re-run.)
+alter table public.questions add column if not exists kind text not null default 'mcq';
+do $$
+declare c record;
+begin
+  for c in select conname from pg_constraint
+           where conrelid = 'public.questions'::regclass and contype = 'c' and conname <> 'questions_shape'
+             and pg_get_constraintdef(oid) ~ '(options|answer)'
+  loop execute format('alter table public.questions drop constraint %I', c.conname); end loop;
+  if not exists (select 1 from pg_constraint where conrelid = 'public.questions'::regclass and conname = 'questions_shape') then
+    alter table public.questions add constraint questions_shape check (
+      (kind = 'mcq' and cardinality(options) = 4 and answer between 0 and 3) or
+      (kind = 'num' and cardinality(options) = 0));
+  end if;
+end $$;
 
 create table if not exists public.attempts (
   id              uuid primary key default gen_random_uuid(),
@@ -100,14 +120,15 @@ begin
     'slug', t.slug, 'title', t.title, 'exam', t.exam, 'duration_min', t.duration_min,
     'marks_correct', t.marks_correct, 'marks_wrong', t.marks_wrong,
     'questions', coalesce((
-      select json_agg(json_build_object('q', q.text, 'opts', q.options) order by q.position)
+      select json_agg(json_build_object('q', q.text, 'kind', q.kind, 'opts', q.options) order by q.position)
       from public.questions q where q.test_id = t.id), '[]'::json)
   );
 end;
 $$;
 
 -- Marks a submitted test, saves the attempt, and returns the result with the answer key.
--- p_answers: one entry per question, 0-3 for options (1)-(4), -1 for not answered.
+-- p_answers: one entry per question. MCQ: 0-3 for options (1)-(4), -1 for not answered.
+-- Numerical: the integer entered, null for not answered.
 create or replace function public.submit_attempt(p_slug text, p_answers integer[], p_time_taken_sec integer)
 returns json
 language plpgsql
@@ -118,6 +139,7 @@ as $$
 declare
   t public.tests;
   key integer[];
+  kinds text[];
   n integer;
   ans integer[];
   c integer := 0; w integer := 0; s integer := 0;
@@ -128,18 +150,22 @@ begin
   select * into t from public.tests where slug = p_slug and (is_active or public.is_admin());
   if not found then raise exception 'TEST_NOT_FOUND'; end if;
 
-  select array_agg(q.answer order by q.position) into key from public.questions q where q.test_id = t.id;
+  select array_agg(q.answer order by q.position), array_agg(q.kind order by q.position)
+    into key, kinds from public.questions q where q.test_id = t.id;
   n := coalesce(cardinality(key), 0);
   if n = 0 then raise exception 'TEST_EMPTY'; end if;
 
   -- Normalise the answers: exactly n entries, anything invalid counts as not answered.
   ans := array(
-    select case when i <= coalesce(cardinality(p_answers), 0) and p_answers[i] between 0 and 3
-                then p_answers[i] else -1 end
+    select case
+             when kinds[i] = 'num' then
+               case when i <= coalesce(cardinality(p_answers), 0) then p_answers[i] end
+             when i <= coalesce(cardinality(p_answers), 0) and p_answers[i] between 0 and 3 then p_answers[i]
+             else -1 end
     from generate_series(1, n) as i);
 
   for i in 1..n loop
-    if ans[i] = -1 then s := s + 1;
+    if ans[i] is null or (kinds[i] = 'mcq' and ans[i] = -1) then s := s + 1;
     elsif ans[i] = key[i] then c := c + 1;
     else w := w + 1;
     end if;
@@ -176,7 +202,7 @@ begin
     'score', a.score, 'max_score', a.max_score, 'correct', a.correct, 'wrong', a.wrong,
     'skipped', a.skipped, 'time_taken_sec', a.time_taken_sec, 'submitted_at', a.submitted_at,
     'questions', coalesce((
-      select json_agg(json_build_object('q', q.text, 'opts', q.options, 'ans', q.answer,
+      select json_agg(json_build_object('q', q.text, 'kind', q.kind, 'opts', q.options, 'ans', q.answer,
                                         'chosen', a.answers[q.position]) order by q.position)
       from public.questions q where q.test_id = t.id), '[]'::json)
   );
@@ -236,7 +262,8 @@ on conflict (slug) do nothing;
 
 -- Questions and answers are NOT kept in this public repository — anyone can read
 -- GitHub, so an answer key here would leak. Add questions in Supabase → SQL Editor
--- with a query like this (answer: 0 = option 1, 1 = option 2, 2 = option 3, 3 = option 4),
+-- with a query like this (answer: 0 = option 1, 1 = option 2, 2 = option 3, 3 = option 4;
+-- for a numerical question use kind 'num', options array[]::text[] and the value as answer),
 -- and keep your question files on your own computer:
 --
 -- insert into public.questions (test_id, position, text, options, answer)

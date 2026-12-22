@@ -190,6 +190,15 @@
     .review-opt.is-correct { background: #e8f7ee; border-color: #86d3a3; }
     .review-opt.is-wrong { background: #fdecec; border-color: #f3a6a6; }
     .review-opt em { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 6px; }
+    .q-section { font-size: 12px; font-weight: 700; color: #1c3f7a; background: #e8eef8; border-radius: 4px; padding: 2px 8px; margin-left: 10px; }
+    .num-answer { display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+    .num-answer label { font-size: 14px; font-weight: 700; color: #374151; }
+    .num-answer input { font-size: 20px; padding: 10px 12px; border: 2px solid #c7d0de; border-radius: 6px; font-family: inherit; }
+    .num-answer input:focus { outline: none; border-color: #1c3f7a; }
+    .num-answer small { color: #6b7280; font-size: 12.5px; }
+    .num-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .num-keys button { padding: 9px 0; font-size: 16px; border: 1px solid #c7d0de; background: #f8fafc; border-radius: 5px; cursor: pointer; }
+    .num-keys button:hover { background: #e8eef8; }
 
     /* ───────── RESPONSIVE ───────── */
     @media (max-width: 860px) {
@@ -301,6 +310,7 @@
             </div>
           </li>
           <li>Selecting an option does <b>not</b> save it. Click <b>SAVE &amp; NEXT</b> to save your answer and go to the next question.</li>
+          <li>For a <b>numerical</b> question (Section B), type the number in the answer box or use the on-screen keys, then click <b>SAVE &amp; NEXT</b>. Wrong numerical answers also lose <span class="m-neg">1</span> mark.</li>
           <li><b>SAVE &amp; MARK FOR REVIEW</b> saves your answer and marks the question so you can look at it again.</li>
           <li><b>MARK FOR REVIEW &amp; NEXT</b> marks the question for review without saving a new answer.</li>
           <li><b>CLEAR</b> removes the answer you chose for the current question.</li>
@@ -333,7 +343,7 @@
 
     <div class="cbt-body">
       <div class="q-panel">
-        <div class="q-head"><div>Question No. <b id="q-number">1</b></div><span id="q-of">of 45</span></div>
+        <div class="q-head"><div>Question No. <b id="q-number">1</b><span class="q-section" id="q-section" hidden></span></div><span id="q-of">of 45</span></div>
         <div class="q-content">
           <div class="q-text" id="q-text"></div>
           <div class="q-options" id="q-options" role="radiogroup" aria-labelledby="q-text"></div>
@@ -493,7 +503,7 @@
     }
 
     function beginTest() {
-      state = questions.map(() => ({ visited: false, answer: -1, marked: false }));
+      state = questions.map((_, i) => ({ visited: false, answer: blank(i), marked: false }));
       $('cand-name-display').textContent = candidateName;
       $('cand-avatar').textContent = candidateName.charAt(0).toUpperCase();
       $('exam-title').innerHTML = `${escapeHtml(test.title)}<small>Let's Play With Physics</small>`;
@@ -528,10 +538,14 @@
     }
 
     // ── Question status ──
+    // MCQ answers are 0-3 (-1 = none); numerical answers are an integer (null = none).
+    const isNum = i => questions[i].kind === 'num';
+    const blank = i => isNum(i) ? null : -1;
+    const hasAnswer = (i, a) => isNum(i) ? a !== null : a !== -1;
     function statusOf(i) {
       const s = state[i];
       if (!s.visited) return 'notvisited';
-      if (s.answer !== -1) return s.marked ? 'ansmarked' : 'answered';
+      if (hasAnswer(i, s.answer)) return s.marked ? 'ansmarked' : 'answered';
       return s.marked ? 'marked' : 'notanswered';
     }
 
@@ -555,11 +569,26 @@
       const q = questions[current];
       $('q-number').textContent = current + 1;
       $('q-text').innerHTML = q.q;
-      $('q-options').innerHTML = q.opts.map((opt, j) => `
+      const hasSections = questions.some(x => x.kind === 'num');
+      $('q-section').hidden = !hasSections;
+      $('q-section').textContent = q.kind === 'num' ? 'Section B · Numerical' : 'Section A · MCQ';
+      if (q.kind === 'num') {
+        $('q-options').innerHTML = `
+          <div class="num-answer">
+            <label for="num-input">Your answer</label>
+            <input id="num-input" type="text" inputmode="numeric" autocomplete="off" maxlength="7"
+                   value="${pending === null ? '' : pending}" oninput="typeNum(this)">
+            <div class="num-keys">${['7','8','9','4','5','6','1','2','3','−','0','⌫'].map(k =>
+              `<button type="button" onclick="keyNum('${k}')">${k}</button>`).join('')}</div>
+            <small>Enter a whole number. Click SAVE &amp; NEXT to save it.</small>
+          </div>`;
+      } else {
+        $('q-options').innerHTML = q.opts.map((opt, j) => `
         <label class="q-option ${pending === j ? 'selected' : ''}">
           <input type="radio" name="opt" ${pending === j ? 'checked' : ''} onchange="choose(${j})">
           <span><span class="opt-num">(${j + 1})</span> ${opt}</span>
         </label>`).join('');
+      }
       $('btn-back').disabled = current === 0;
       $('btn-next').disabled = current === questions.length - 1;
       renderMath($('q-text')); renderMath($('q-options'));
@@ -569,6 +598,21 @@
     function choose(j) {
       pending = j;
       document.querySelectorAll('.q-option').forEach((el, k) => el.classList.toggle('selected', k === j));
+    }
+
+    // Numerical answer box: digits with an optional leading minus sign.
+    function typeNum(el) {
+      let v = el.value.replace(/[−–]/g, '-').replace(/[^0-9-]/g, '');
+      v = (v.startsWith('-') ? '-' : '') + v.replace(/-/g, '');
+      el.value = v;
+      pending = /^-?\d+$/.test(v) ? parseInt(v, 10) : null;
+    }
+    function keyNum(k) {
+      const el = $('num-input');
+      if (k === '⌫') el.value = el.value.slice(0, -1);
+      else if (k === '−') el.value = el.value.startsWith('-') ? el.value.slice(1) : '-' + el.value;
+      else if (el.value.replace('-', '').length < 6) el.value += k;
+      typeNum(el);
     }
 
     function nextOrStay() {
@@ -583,7 +627,7 @@
       nextOrStay();
     }
     function saveAndMark() {
-      if (pending === -1) { toast('Please choose an option to save and mark for review.'); return; }
+      if (!hasAnswer(current, pending)) { toast(isNum(current) ? 'Please enter a number to save and mark for review.' : 'Please choose an option to save and mark for review.'); return; }
       state[current].answer = pending;
       state[current].marked = true;
       nextOrStay();
@@ -593,8 +637,8 @@
       nextOrStay();
     }
     function clearResponse() {
-      pending = -1;
-      state[current].answer = -1;
+      pending = blank(current);
+      state[current].answer = blank(current);
       renderQuestion();
       renderPalette();
     }
@@ -704,11 +748,14 @@
     function renderReview(filter) {
       document.querySelectorAll('#review-filters button').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
       const items = review.questions.map((q, i) => {
-        const a = q.chosen ?? -1;
-        const kind = a === -1 ? 'skipped' : a === q.ans ? 'correct' : 'wrong';
+        const num = q.kind === 'num';
+        const a = num ? (q.chosen ?? null) : (q.chosen ?? -1);
+        const kind = (num ? a === null : a === -1) ? 'skipped' : a === q.ans ? 'correct' : 'wrong';
         if (filter !== 'all' && filter !== kind) return '';
         const verdict = { correct: '<span class="c-green">✓ Correct</span>', wrong: '<span class="c-red">✗ Wrong</span>', skipped: '<span class="c-grey">Not answered</span>' }[kind];
-        const opts = q.opts.map((opt, j) => {
+        const opts = num ? `<div class="review-opt is-correct">Correct answer: <b>${q.ans}</b></div>` +
+            (a === null ? '' : `<div class="review-opt ${a === q.ans ? 'is-correct' : 'is-wrong'}">Your answer: <b>${a}</b>${a === q.ans ? '<em class="c-green">✓</em>' : ''}</div>`)
+          : q.opts.map((opt, j) => {
           const cls = j === q.ans ? 'is-correct' : (j === a ? 'is-wrong' : '');
           const tag = j === q.ans ? '<em class="c-green">Correct answer</em>' : (j === a ? '<em class="c-red">Your answer</em>' : '');
           return `<div class="review-opt ${cls}">(${j + 1}) ${opt}${j === q.ans && j === a ? '<em class="c-green">Your answer ✓</em>' : tag}</div>`;
