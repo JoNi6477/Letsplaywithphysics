@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\draw (0,0) to[sinusoidal voltage source] (0,1.6) -- (1.2,1.6) to[D,invert,*-*,l_=$D$] (2.6,1.6) -- (3.6,1.6) to[R,l=$R$] (3.6,0) -- (0,0);
+\node[right] at (0.4,0.8) {$v_i$}; \draw[<->] (1.2,2.2) -- (2.6,2.2) node[midway,fill=white,inner sep=1pt]{$v_D$};
+\begin{scope}[shift={(-3.0,0.8)}]
+\draw[->] (0,0) -- (1.6,0) node[right]{\small $t$}; \draw (0,-0.4) -- (0,0.45) node[left]{\small $v_i$};
+\draw[acc,line width=1pt,domain=0:1.4,samples=40] plot (\x,{0.3*sin(\x*360/1.4)});
+\end{scope}
+\end{tikzpicture}

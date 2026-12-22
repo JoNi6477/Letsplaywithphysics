@@ -1,0 +1,4 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (2.8,0) node[right]{$t$}; \draw[->] (0,-0.8) -- (0,0.9) node[left]{$V_D$};
+\draw[acc,line width=1.1pt,domain=0:2.4,samples=80] plot (\x,{-0.6*abs(sin(\x*180/1.2))});
+\end{tikzpicture}
