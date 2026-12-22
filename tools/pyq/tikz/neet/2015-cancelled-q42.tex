@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw[acc,line width=1.1pt] (0,0) -- (0.5,0) -- (0.5,2) -- (1.2,2) -- (1.2,0) -- (1.5,0);
+\draw[hid] (0,1) -- (1.6,1); \node[left] at (0,2) {$+5$ V}; \node[left] at (0,0) {$-5$ V};
+\draw (2.2,2) to[short,o-] (2.4,2) to[D] (3.6,2) -- (4.8,2) to[short,-o] (5.0,2);
+\draw (4.2,2) to[R,l=$R_L$] (4.2,0); \draw (2.2,0) to[short,o-] (2.3,0) -- (4.9,0) to[short,-o] (5.0,0);
+\end{tikzpicture}
