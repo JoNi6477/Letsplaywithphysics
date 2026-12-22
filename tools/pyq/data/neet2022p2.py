@@ -51,7 +51,7 @@ Q = [
  dict(n=16, ch="moving-charges-magnetism", a=3,
   q=r"The shape of the magnetic field lines due to an infinitely long, straight current-carrying conductor is",
   o=["a plane", "a straight line", "circular", "elliptical"]),
- dict(n=17, ch="semiconductors", a=3, fig=D,
+ dict(n=17, ch="semiconductors", a=2, fig=D,
   q=r"Identify the equivalent logic gate represented by the given circuit (switch open = 0, closed = 1; LED glowing = 1).",
   o=["NAND", "OR", "NOR", "AND"]),
  dict(n=18, ch="dual-nature", a=3,

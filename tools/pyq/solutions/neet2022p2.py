@@ -16,7 +16,7 @@ S = {
  14: r"\(I = \dfrac{4}{8} = 0.5\) A; \(V = 4 - 0.5\times0.5 = 3.75\) V.",
  15: r"\(T \propto PV = \dfrac CV\): a larger volume means a lower temperature, so \(V_2 > V_1 \Rightarrow T_2 < T_1\).",
  16: r"Concentric circles around the wire.",
- 17: r"Closing either switch shorts out the LED, so it glows only when both are open (0, 0): NOR.",
+ 17: r"The LED reaches ground only through the switches, which are in parallel. Closing either one (or both) completes the circuit and the LED glows; only (0, 0) leaves it dark: OR.",
  18: r"\(eV_0 = 4.2 - 2.2 = 2\) eV, so \(V_0 = 2\) V.",
  19: r"\(e^{-\omega t}\) decays and never repeats.",
  20: r"\(X_1 = 2\pi\times50\times2\times10^{-3} = 0.628\ \Omega\); for dc \(X_2 = 0\).",
