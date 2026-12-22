@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw[line width=1pt] (0,0) -- (0,2); \draw[line width=1pt] (3,0) -- (3,2);
+\foreach \y in {0.2,0.5,...,1.9} {\node[left] at (0,\y) {\tiny $+$}; \node[right] at (3,\y) {\tiny $-$};}
+\draw[pattern=north east lines,pattern color=ink] (0.5,0.1) rectangle (1.0,1.9); \draw[pattern=north east lines,pattern color=ink] (1.8,0.1) rectangle (2.3,1.9);
+\node[below] at (0.75,0.1) {$K_1$}; \node[below] at (2.05,0.1) {$K_2$}; \node[above] at (0,2) {$P$}; \node[above] at (3,2) {$Q$};
+\end{tikzpicture}

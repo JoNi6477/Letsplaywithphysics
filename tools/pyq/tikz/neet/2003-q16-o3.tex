@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\draw (-1.5,0) -- (1.5,0); \fill (-1.5,0) circle (1.8pt) (1.5,0) circle (1.8pt); \draw (0,-0.8) -- (0,0.8);
+\draw[acc,line width=1.1pt,domain=-1.5:1.5,samples=60] plot (\x,{-0.7*sin(120*\x)});
+\node[below left] at (-1.5,0) {$x_1$}; \node[below left] at (0,0) {$O$}; \node[below right] at (1.5,0) {$x_2$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\node[and port] (p) at (1.6,0.5) {}; \node[nand port] (q) at (4,0) {};
+\draw (p.in 1) -- ++(-0.8,0) node[left]{$A$}; \draw (p.in 2) -- ++(-0.8,0) node[left]{$B$};
+\node[above] at (p.north) {\small P}; \node[below] at (q.south) {\small Q};
+\draw (p.out) -| ($(q.in 1)+(-0.4,0)$) -- (q.in 1); \draw (q.in 2) -- ++(-3.6,0) node[left]{$C$};
+\draw (q.out) -- ++(0.5,0) node[right]{$Y$};
+\end{tikzpicture}

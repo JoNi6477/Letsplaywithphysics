@@ -1,0 +1,12 @@
+\begin{tikzpicture}[yscale=0.03,xscale=1]
+% inner/outer walls of U tube, bottom at y=0
+\fill[fillb] (0,30) -- (0,60) -- (0.4,60) -- (0.4,30) arc (180:360:0.6 and 25) -- (1.6,190) -- (2.0,190) -- (2.0,30) arc (0:-180:1.0 and 40) -- cycle;
+\fill[pattern=dots,pattern color=ink] (0,60) rectangle (0.4,200);
+\draw (0,240) -- (0,30) arc (180:360:1.0 and 40) -- (2.0,240); \draw (0.4,240) -- (0.4,30) arc (180:360:0.6 and 25) -- (1.6,240);
+\draw[hid] (0.4,200) -- (2.6,200); \draw[hid] (0.4,60) -- (2.6,60); \draw[hid] (1.6,190) -- (2.6,190); \draw[hid] (1.6,125) -- (3.0,125);
+\node[left] at (0,200) {$A$}; \node[left] at (0,60) {$B$}; \node[left] at (0,130) {Oil};
+\draw[dim] (2.8,190) -- (2.8,200); \node[right] at (2.8,212) {\small 10 mm};
+\node[right] at (2.6,178) {\small Final water level}; \node[right] at (3.0,125) {\small Initial water level};
+\draw[dim] (1.0,125) -- (1.0,190) node[midway,right]{\small 65 mm}; \draw[dim] (1.0,60) -- (1.0,125) node[midway,right]{\small 65 mm};
+\node at (1.0,-25) {\small Water};
+\end{tikzpicture}

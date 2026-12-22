@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\def\tube{(0,2.4) -- (0,0.3) arc (180:270:0.6) -- (2.4,-0.3) arc (270:360:0.6) -- (3.0,2.4) -- (2.7,2.4) -- (2.7,0.3) arc (0:-90:0.3) -- (0.6,0) arc (270:180:0.3) -- (0.3,2.4) -- cycle}
+\begin{scope} \clip (-1,-1) rectangle (1.5,1.5); \fill[pattern=dots,pattern color=ink] \tube; \end{scope}
+\begin{scope} \clip (1.5,-1) rectangle (4,2.0); \fill[pattern=north east lines,pattern color=ink] \tube; \end{scope}
+\draw \tube; \draw (1.5,-0.3) -- (1.5,0);
+\draw[dim] (-0.3,-0.3) -- (-0.3,1.5) node[midway,left]{15 cm}; \draw[dim] (3.3,-0.3) -- (3.3,2.0) node[midway,right]{20 cm};
+\node[below left] at (0.2,-0.3) {water}; \node[below right] at (2.8,-0.3) {oil};
+\end{tikzpicture}

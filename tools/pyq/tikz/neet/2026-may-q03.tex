@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\draw (0,0) -- (0,4); \draw (3.6,0) -- (3.6,4);
+\draw (0,4) to[R,l=$4\,\Omega$] (2.2,4) to[D] (3.6,4);
+\draw (0,3) to[R,l=$3\,\Omega$] (2.2,3) to[D,invert] (3.6,3);
+\draw (0,2) to[D] (1.4,2) to[R,l=$2\,\Omega$] (3.6,2);
+\draw (0,1) to[D,invert] (1.4,1) to[R,l=$5\,\Omega$] (3.6,1);
+\draw (0,0) -- (1.7,0); \draw (1.9,0) -- (3.6,0);
+\draw[line width=0.9pt] (1.7,-0.3) -- (1.7,0.3); \draw[line width=2pt] (1.9,-0.15) -- (1.9,0.15); \node at (1.5,0.25) {\small $+$}; \node[below] at (1.8,-0.3) {$10$ V};
+\draw[->] (0,0.3) -- (0,0.7); \node[left] at (0,0.5) {$I$};
+\end{tikzpicture}

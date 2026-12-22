@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\draw (1.2,4.6) node[above]{$+6$ V} to[R,l=$R$,*-] (1.2,3.4) to[leD,l={LED (glow $= 1$)}] (1.2,2.4) -- (1.2,2.2);
+\draw (0,2.2) -- (2.4,2.2); \draw (0,2.2) -- (0,1.5); \draw (2.4,2.2) -- (2.4,1.5);
+\draw (0,1.5) -- (0.25,0.95); \draw (2.4,1.5) -- (2.65,0.95); \fill (0,1.5) circle (1.4pt); 
+\draw[fill=white] (0,0.9) circle (1.4pt); \draw[fill=white] (2.4,0.9) circle (1.4pt); \fill (2.4,1.5) circle (1.4pt);
+\draw (0,0.9) -- (0,0.3) -- (2.4,0.3) -- (2.4,0.9);
+\draw (1.2,0.3) -- (1.2,0); \draw (0.9,0) -- (1.5,0) (1.0,-0.1) -- (1.4,-0.1) (1.1,-0.2) -- (1.3,-0.2);
+\node[right,align=left] at (2.8,1.2) {\small Open $= 0$\\\small Closed $= 1$};
+\end{tikzpicture}

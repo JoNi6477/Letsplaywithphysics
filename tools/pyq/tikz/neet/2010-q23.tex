@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw[line width=1pt] (0,0) rectangle (2.2,2.2);
+\foreach \s in {-1.2,-0.4,0.4,1.2} {\draw[vec] ($(1.1,1.1)+(\s,-\s)+(-1.6,-1.6)$) -- ($(1.1,1.1)+(\s,-\s)+(1.6,1.6)$);}
+\node at (2.9,2.5) {$E$};
+\draw[hid] (2.2,0.9) -- (3.0,0.9); \draw (2.75,0.9) arc (0:45:0.5); \node at (3.05,1.15) {$\theta$};
+\end{tikzpicture}

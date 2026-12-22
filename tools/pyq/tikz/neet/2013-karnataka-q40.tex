@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\node[nand port] (g1) at (1.5,0) {}; \node[nand port] (g2) at (3.8,0) {};
+\draw (g1.in 1) -- ++(-0.6,0) node[left]{$A$}; \draw (g1.in 2) -- ++(-0.6,0) node[left]{$B$};
+\draw (g1.out) -- ++(0.3,0) coordinate (s); \draw (s) |- (g2.in 1); \draw (s) |- (g2.in 2);
+\draw (g2.out) -- ++(0.5,0) node[right]{$C$};
+\end{tikzpicture}

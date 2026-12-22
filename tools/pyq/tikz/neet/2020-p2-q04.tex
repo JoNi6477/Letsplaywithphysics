@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw (0,0) -- (0,1.5) -- (0.6,1.5); \draw[line width=0.9pt] (0.6,1.2) -- (0.6,1.8); \draw[line width=2pt] (0.8,1.35) -- (0.8,1.65); \node[above] at (0.7,1.8) {$2$ V};
+\draw (0.8,1.5) to[R,l=$1\,\Omega$] (2.4,1.5) -- (2.9,1.5); \draw[line width=0.9pt] (2.9,1.2) -- (2.9,1.8); \draw[line width=2pt] (3.1,1.35) -- (3.1,1.65); \node[above] at (3.0,1.8) {$4$ V};
+\draw (3.1,1.5) to[R,l=$1\,\Omega$] (4.7,1.5) -- (5.2,1.5) -- (5.2,0) to[R,l=$4\,\Omega$] (1.5,0) -- (0,0);
+\draw[->] (0.6,0) -- (1.1,0); \node[below] at (0.8,0) {$I$};
+\end{tikzpicture}

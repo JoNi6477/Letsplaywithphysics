@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (3.6,0) node[right]{$V$}; \draw[->] (0,0) -- (0,3.4) node[left]{$P$};
+\coordinate (A) at (1,0.8); \coordinate (B) at (2.2,2.6); \coordinate (C) at (1,2.6); \coordinate (D) at (2.2,0.8);
+\draw[acc,line width=1.1pt] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[acc,->] (A) -- ($(A)!0.6!(B)$); \draw[acc,->] (B) -- ($(B)!0.55!(C)$); \draw[acc,->] (C) -- ($(C)!0.6!(D)$); \draw[acc,->] (D) -- ($(D)!0.55!(A)$);
+\node[below left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[above left] at (C) {$C$}; \node[below right] at (D) {$D$};
+\draw[hid] (0,0.8) -- (A) (0,1.7) -- (1,1.7) (0,2.6) -- (C) (1,0) -- (A) (2.2,0) -- (D);
+\node[left] at (0,0.8) {$P_0$}; \node[left] at (0,1.7) {$2P_0$}; \node[left] at (0,2.6) {$3P_0$}; \node[below] at (1,0) {$V_0$}; \node[below] at (2.2,0) {$2V_0$};
+\end{tikzpicture}

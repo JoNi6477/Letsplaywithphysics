@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (2.7,0) node[right]{$r$}; \draw[->] (0,0) -- (0,1.9) node[left]{$V$};
+\draw[hid] (1,0) -- (1,1.6); \draw[dim] (0,-0.25) -- (1,-0.25) node[midway,below]{$R$};
+\draw[acc,line width=1.1pt,domain=0.08:2.4,samples=50] plot (\x,{0.2/(\x+0.05)+0.0});
+\end{tikzpicture}

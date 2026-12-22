@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\draw[line width=1pt] (0,0) ellipse (3 and 1.4);
+\coordinate (S) at (-2.3,0); \coordinate (A) at ({3*cos(215)},{1.4*sin(215)}); \coordinate (B) at ({3*cos(145)},{1.4*sin(145)});
+\coordinate (C) at ({3*cos(20)},{1.4*sin(20)}); \coordinate (D) at ({3*cos(-20)},{1.4*sin(-20)});
+\fill[fillb] (S) -- (B) arc (145:215:3 and 1.4) -- cycle; \draw (S) -- (A) (S) -- (B);
+\fill[fillg] (S) -- (D) arc (-20:20:3 and 1.4) -- cycle; \draw (S) -- (C) (S) -- (D);
+\draw[line width=1pt] (0,0) ellipse (3 and 1.4); \draw (0,-1.6) -- (0,1.6);
+\fill (S) circle (1.8pt) node[below right]{$S$};
+\node[above left] at (B) {$B$}; \node[below left] at (A) {$A$}; \node[right] at (C) {$C$}; \node[right] at (D) {$D$};
+\fill (-1,1.32) circle (1.6pt) node[above left]{$m$}; \draw[->] (-0.6,1.55) -- (0.0,1.6); \node[above] at (-0.3,1.55) {$v$};
+\end{tikzpicture}

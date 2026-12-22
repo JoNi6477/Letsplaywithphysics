@@ -1,0 +1,4 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (2.4,0) node[right]{$t$}; \draw[->] (0,-0.8) -- (0,0.9) node[above]{$x(t)$}; \node[left] at (0,0) {$0$};
+\draw[acc,line width=1.1pt,domain=0:2.1,samples=60] plot (\x,{0.6*cos(170*\x)});
+\end{tikzpicture}

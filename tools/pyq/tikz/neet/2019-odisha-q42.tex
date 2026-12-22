@@ -1,0 +1,7 @@
+\begin{tikzpicture}[xscale=0.35,yscale=0.06]
+\draw[->] (0,0) -- (14,0) node[right]{$x$ (m)}; \draw[->] (0,-30) -- (0,28) node[above]{$F$ (N)};
+\foreach \y in {20,10,-10,-20,-25} {\draw (-0.2,\y) -- (0.2,\y); \node[left] at (0,\y) {\small $\y$};}
+\foreach \x in {4,5,8,10,12} \node[below] at (\x,0) {\small \x};
+\draw[acc,line width=1pt] (0,20) -- (5,20) -- (5,10) -- (8,10) -- (8,-22) -- (8.5,-25) -- (9.5,-25) -- (10,-22) -- (10,10) -- (12,10) -- (12,0);
+\draw[hid] (5,0) -- (5,10); \draw[hid] (0,-25) -- (8.5,-25);
+\end{tikzpicture}

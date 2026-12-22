@@ -38,7 +38,7 @@
     });
   }
 
-  fetch(`data/pyq-${EXAM}.json?v=20261213`)
+  fetch(`data/pyq-${EXAM}.json?v=20261222`)
     .then(r => r.json())
     .then(data => {
       const chapter = data.chapters.find(c => c.slug === params.get('ch'));
@@ -71,11 +71,12 @@
     // so its bars are one per exam session (e.g. "Jan 2024"), summing that session's shifts.
     const MON = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     // JEE sessions run in January (spilling into early February) and April.
-    const bucketOf = g => EXAM === 'jee' ? `${g.slice(0, 4)}-${+g.slice(5, 7) <= 3 ? '01' : '04'}` : g;   // "2024-0409e" → "2024-04"
+    // NEET has several papers in some years (phases, re-exams, state papers): one bar per year.
+    const bucketOf = g => EXAM === 'jee' ? `${g.slice(0, 4)}-${+g.slice(5, 7) <= 3 ? '01' : '04'}` : g.slice(0, 4);   // "2024-0409e" → "2024-04", "2015-cancelled" → "2015"
     const bars = [];
     [...data.groups].reverse().forEach(g => {
       const k = bucketOf(g.g);
-      if (!bars.some(b => b.k === k)) bars.push({ k, label: EXAM === 'jee' ? `${MON[+k.slice(5, 7)] || ''} ${k.slice(0, 4)}`.trim() : g.label });
+      if (!bars.some(b => b.k === k)) bars.push({ k, label: EXAM === 'jee' ? `${MON[+k.slice(5, 7)] || ''} ${k.slice(0, 4)}`.trim() : k });
     });
     const perBar = c => { const m = {}; for (const [g, n] of Object.entries(c.byGroup)) m[bucketOf(g)] = (m[bucketOf(g)] || 0) + n; return m; };
     const maxBar = Math.max(1, ...data.chapters.flatMap(c => Object.values(perBar(c))));
@@ -111,7 +112,10 @@
     $('view-chapter').hidden = false;
     const qs = data.questions.filter(q => q.ch === ch.slug);
     const years = [...new Set(qs.map(q => q.y))];
-    const groups = data.groups.filter(g => qs.some(q => q.g === g.g));
+    // Sidebar pills: one per year (a year's papers together; each card still names its paper).
+    const yearOf = g => g.slice(0, 4);
+    const groups = [...new Set(data.groups.filter(g => qs.some(q => q.g === g.g)).map(g => yearOf(g.g)))].map(y => ({ g: y, label: y }));
+    const inGroup = (q, g) => yearOf(q.g) === g;
     $('hero-title').textContent = ch.name;
     $('hero-text').textContent = `${qs.length} ${CFG.name} physics questions from ${yearSpan(years)}, newest first. Tap an option to check your answer, or download the chapter as a PDF.`;
     $('crumbs').innerHTML = $('crumbs').innerHTML.replace('› Previous Year Questions', `› <a href="${link({})}">${CFG.name} Previous Year Questions</a>`) + ` › ${ch.name}`;
@@ -126,8 +130,8 @@
     let group = 'all';
     function render() {
       $('year-pills').innerHTML = [{ g: 'all', label: EXAM === 'jee' ? 'All shifts' : 'All years' }, ...groups].map(g =>
-        `<button class="pyq-year ${g.g === group ? 'active' : ''}" data-g="${g.g}"><span>${g.label}</span><b>${g.g === 'all' ? qs.length : qs.filter(q => q.g === g.g).length}</b></button>`).join('');
-      const list = group === 'all' ? qs : qs.filter(q => q.g === group);
+        `<button class="pyq-year ${g.g === group ? 'active' : ''}" data-g="${g.g}"><span>${g.label}</span><b>${g.g === 'all' ? qs.length : qs.filter(q => inGroup(q, g.g)).length}</b></button>`).join('');
+      const list = group === 'all' ? qs : qs.filter(q => inGroup(q, group));
       $('q-list').innerHTML = list.map((q, i) => questionCard(q, i + 1)).join('');
       if ($('show-all').checked) list.forEach(q => reveal(q.id));
       renderMath($('q-list'));

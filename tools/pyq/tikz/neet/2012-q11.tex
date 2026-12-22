@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\coordinate (A) at (1.2,2.08); \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+\draw[line width=1pt] (A) -- (B) -- (C) -- cycle;
+\node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\fill (1.2,0.69) circle (1.6pt) node[below]{$O$};
+\draw[vec] (B) -- ($(A)!1.25!(B)$) node[below left]{$\vec F_1$};
+\draw[vec] (C) -- (3.2,0) node[right]{$\vec F_2$};
+\draw[vec] ($(A)!0.35!(C)$) -- ($(A)!0.6!(C)$); \node[right] at ($(A)!0.4!(C)$) {$\vec F_3$};
+\end{tikzpicture}

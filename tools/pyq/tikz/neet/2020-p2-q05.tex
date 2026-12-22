@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (P) at (0.9,1.4); \coordinate (T) at (1.8,2.8); \coordinate (Q) at (2.7,1.4); \coordinate (B) at (3.6,0);
+\draw (A) to[R] (P) to[R] (T) to[R] (Q) to[R] (B); \draw (P) to[R] (Q);
+\fill (A) circle (1.6pt) node[below left]{$A$}; \fill (B) circle (1.6pt) node[below right]{$B$};
+\node[left] at (0.2,0.85) {$4\,\Omega$}; \node[left] at (0.95,2.3) {$4\,\Omega$}; \node[right] at (2.65,2.3) {$8\,\Omega$}; \node[right] at (3.4,0.85) {$8\,\Omega$}; \node[below] at (1.8,1.25) {$6\,\Omega$};
+\end{tikzpicture}

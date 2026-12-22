@@ -2,7 +2,7 @@
 # (The 3 May 2026 exam was cancelled by NTA; this is the paper that counted.)
 # Answers: NTA's final answer key for code 80 (16-07-2026), each one re-checked by solving.
 # NTA dropped Q2 and accepted both (1) and (2) for Q5 — a can be a list of accepted options.
-PAPER = "NEET 2026"
+PAPER = "NEET 2026 Re-exam"
 DATE = "2026-06-21"
 SRC = "neet-2026.pdf"
 CLEAN = True   # photographed booklet: strip the blue watermark from figures

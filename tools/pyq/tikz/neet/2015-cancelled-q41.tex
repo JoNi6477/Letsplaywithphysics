@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\node[not port] (n1) at (1.4,1) {}; \node[not port] (n2) at (1.4,-1) {}; \node[nor port] (g) at (4,0) {};
+\draw (n1.in) -- ++(-0.5,0) node[left]{$A$}; \draw (n2.in) -- ++(-0.5,0) node[left]{$B$};
+\draw (n1.out) -| ($(g.in 1)+(-0.4,0)$) -- (g.in 1); \draw (n2.out) -| ($(g.in 2)+(-0.4,0)$) -- (g.in 2);
+\node[above] at (n1.out) {$Y_1$}; \node[below] at (n2.out) {$Y_2$};
+\draw (g.out) -- ++(0.5,0) node[right]{$Y$};
+\end{tikzpicture}

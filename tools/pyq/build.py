@@ -10,7 +10,19 @@ EXAM = sys.argv[2] if len(sys.argv) > 2 else 'neet'
 # Papers, newest first: (source file stem, filter group key, filter label)
 MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 PAPERS = {
- 'neet': [(f'neet{y}', str(y), str(y)) for y in [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018]],
+ # NEET: one group per paper. Years with a second paper keep the original group key for the paper added first.
+ 'neet': [('neet2026a', '2026-may', '2026'), ('neet2026', '2026', '2026 Re-exam'), ('neet2025', '2025', '2025'),
+          ('neet2024', '2024', '2024'), ('neet2024r', '2024-re', '2024 Re-exam'), ('neet2023', '2023', '2023'),
+          ('neet2023mn', '2023-manipur', '2023 Manipur'), ('neet2022', '2022', '2022'), ('neet2022p2', '2022-p2', '2022 Phase 2'),
+          ('neet2021', '2021', '2021'), ('neet2020', '2020', '2020'), ('neet2020p2', '2020-p2', '2020 Phase 2'),
+          ('neet2019', '2019', '2019'), ('neet2019od', '2019-odisha', '2019 Odisha'), ('neet2018', '2018', '2018'),
+          ('neet2017', '2017', '2017'), ('neet2016', '2016', '2016 Phase 1'), ('neet2016p2', '2016-p2', '2016 Phase 2'),
+          ('neet2015', '2015', '2015 Re-exam'), ('neet2015c', '2015-cancelled', '2015 Cancelled'), ('neet2014', '2014', '2014'),
+          ('neet2013', '2013', '2013'), ('neet2013k', '2013-karnataka', '2013 Karnataka'),
+          ('neet2012', '2012', '2012 Prelims'), ('neet2012m', '2012-mains', '2012 Mains'),
+          ('neet2011', '2011', '2011 Prelims'), ('neet2011m', '2011-mains', '2011 Mains'),
+          ('neet2010', '2010', '2010 Prelims'), ('neet2010m', '2010-mains', '2010 Mains')]
+         + [(f'neet{y}', str(y), str(y)) for y in range(2009, 1999, -1)],
  'jee': [(f'jee{y}_{d}{s}', f'{y}-{d}{s}', f'{int(d[2:])} {MONTHS[int(d[:2])]} {y} · {"Morning" if s == "m" else "Evening"}')
          for y, shifts in [(2026, [(d, s) for d in ['0128', '0124', '0123', '0122', '0121'] for s in ['e', 'm']]),
                            (2025, [('0408', 'e')] + [(d, s) for d in ['0407', '0404', '0403', '0402'] for s in ['e', 'm']]),
