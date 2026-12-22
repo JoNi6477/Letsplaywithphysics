@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\draw (0,1.4) to[L,l=$5$ mH] (1.4,1.4) to[R,l=$10\,\Omega$] (3,1.4) -- (3,0) -- (1.9,0); \draw (0,1.4) -- (0,0) -- (0.8,0);
+\draw[line width=0.9pt] (0.8,-0.3) -- (0.8,0.3); \draw[line width=2pt] (1.0,-0.15) -- (1.0,0.15); \node[below] at (0.9,-0.3) {$6$ V};
+\draw (1.0,0) -- (1.5,0); \draw[fill=white] (1.55,0) circle (1.5pt); \draw[fill=white] (1.85,0) circle (1.5pt); \node[below] at (1.7,-0.05) {$K$};
+\node at (1.5,-0.95) {\small figure (a)};
+\begin{scope}[shift={(4,0)}]
+\draw (0,1.4) to[C,l={$\frac{10^3}{\pi}\,\mu$F}] (1.4,1.4) to[R,l=$10\,\Omega$] (3,1.4) -- (3,0) -- (1.9,0) to[sinusoidal voltage source] (1.1,0) -- (0,0) -- (0,1.4);
+\node[below] at (1.5,-0.4) {\small 220 V, 50 Hz}; \node at (1.5,-0.95) {\small figure (b)};
+\end{scope}
+\end{tikzpicture}

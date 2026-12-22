@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw (0,0) -- (4,0); \draw[acc,line width=1.1pt,domain=0:4,samples=50] plot (\x,{1.5*\x*(4-\x)/4});
+\draw[vec] (0,0) -- (60:1.4) node[above]{$20\ \text{m s}^{-1}$}; \draw (0.5,0) arc (0:60:0.5); \node at (0.75,0.35) {$60^\circ$};
+\fill (2,1.5) circle (2pt) node[above]{$B$}; \draw[vec] (2,1.5) -- (3.2,1.5) node[right]{$v\ \text{m s}^{-1}$};
+\node[below] at (0,0) {$A$}; \node[below] at (4,0) {$C$};
+\end{tikzpicture}

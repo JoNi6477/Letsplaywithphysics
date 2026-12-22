@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\draw[line width=1pt] (0,0) -- (3.4,0) -- (3.4,1.96) -- cycle; \draw (3.15,0) -- (3.15,0.25) -- (3.4,0.25);
+\node[left] at (0,0) {$A$}; \node[below] at (3.4,0) {$B$}; \node[above right] at (3.4,1.96) {$C$};
+\draw (0.7,0) arc (0:30:0.7); \node at (1.0,0.2) {$30^\circ$};
+\begin{scope}[rotate=30] \draw[pattern=north east lines,pattern color=ink] (2.0,0) rectangle (2.6,0.6); \end{scope}
+\node[above] at ($(30:2.3)+(120:0.6)$) {Block};
+\node[left] at (1.0,1.2) {$\mu = \frac{1}{\sqrt3}$};
+\end{tikzpicture}
