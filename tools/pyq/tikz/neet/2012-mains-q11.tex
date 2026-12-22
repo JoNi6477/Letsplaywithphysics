@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (3.4,0) node[below]{$V$}; \draw[->] (0,0) -- (0,2.6) node[left]{$P$};
+\coordinate (A) at (0.9,2.0); \coordinate (B) at (2.6,1.0);
+\draw[acc,line width=1pt] (A) .. controls (1.8,2.4) and (2.4,1.8) .. (B); \draw[acc,line width=1pt] (A) -- (B); \draw[acc,line width=1pt] (A) -- (1.2,1.0) -- (B);
+\draw[acc,->] (1.85,2.12) -- (1.95,2.08); \draw[acc,->] (1.7,1.53) -- (1.8,1.47); \draw[acc,->] (1.05,1.5) -- (1.1,1.35); \draw[acc,->] (1.8,1.0) -- (1.95,1.0);
+\node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node at (2.3,2.15) {1}; \node at (2.0,1.6) {2}; \node at (1.0,0.85) {3};
+\end{tikzpicture}
