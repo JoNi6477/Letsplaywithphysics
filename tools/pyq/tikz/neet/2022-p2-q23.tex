@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\fill (0,1.6) circle (1.5pt); \fill (0,0) circle (1.5pt);
+\foreach \k in {0,1,2} {\draw (\k*1.6,1.6) to[R,l=$1\,\Omega$] ({\k*1.6+1.6},1.6); \draw (\k*1.6,0) to[R,l_=$1\,\Omega$] ({\k*1.6+1.6},0); \draw ({\k*1.6+1.6},1.6) to[R,l=$1\,\Omega$] ({\k*1.6+1.6},0);}
+\draw (4.8,1.6) to[R,l=$1\,\Omega$] (6.4,1.6); \draw (4.8,0) to[R,l_=$1\,\Omega$] (6.4,0);
+\draw[dotted,line width=1pt] (6.4,1.6) -- (7.0,1.6) (6.4,0) -- (7.0,0);
+\end{tikzpicture}
