@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\draw[->] (0,0) -- (3,0) node[right]{$\hat i$}; \draw[->] (0,0) -- (0,3) node[above]{$\hat j$};
+\foreach \p/\a in {(0,0)/below left,(2,0)/above,(0,2)/right} {\fill \p circle (2.4pt); \node[\a] at \p {$M$};}
+\draw[dim] (0,-0.4) -- (2,-0.4) node[midway,below]{2 m}; \draw[dim] (-0.4,0) -- (-0.4,2) node[midway,left]{2 m};
+\end{tikzpicture}
