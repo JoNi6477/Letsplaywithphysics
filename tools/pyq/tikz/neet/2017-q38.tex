@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\node[nor port] (a) at (1.2,0) {}; \node[nand port] (b) at (3.4,0) {}; \node[not port] (c) at (5.4,0) {};
+\draw (a.in 1) -- ++(-0.5,0) node[left]{$A$}; \draw (a.in 2) -- ++(-0.5,0) node[left]{$B$};
+\draw (a.out) -- ++(0.4,0) coordinate (m); \draw (m) |- (b.in 1); \draw (m) |- (b.in 2);
+\draw (b.out) -- (c.in); \draw (c.out) -- ++(0.5,0) node[right]{$Y$};
+\end{tikzpicture}

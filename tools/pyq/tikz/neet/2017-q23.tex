@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+% I
+\foreach \x/\v/\p in {0/10/below,0.4/20/above,0.8/30/below,1.2/40/above} {\draw (\x,-1) -- (\x,1); \node[\p] at (\x,\ifx\p\empty0\fi\ifnum\pdfstrcmp{\p}{above}=0 1\else -1\fi) {\scriptsize \v\,V};}
+\draw (0,0) -- (1.2,0); \fill (0,0) circle (1.5pt) node[left]{$A$}; \fill (1.2,0) circle (1.5pt) node[right]{$B$}; \node at (0.6,-1.7) {I};
+% II
+\begin{scope}[shift={(2.4,0)}]
+\foreach \x/\v/\p in {0/10/below,0.4/20/above,0.8/30/below,1.2/40/above} {\draw (\x-0.15,-1) .. controls (\x+0.15,-0.3) and (\x+0.15,0.3) .. (\x-0.15,1); \node[\p] at (\x-0.15,\ifnum\pdfstrcmp{\p}{above}=0 1\else -1\fi) {\scriptsize \v\,V};}
+\fill (0.075,0) circle (1.5pt) node[left]{$A$}; \fill (1.275,0) circle (1.5pt) node[right]{$B$}; \node at (0.6,-1.7) {II};
+\end{scope}
+% III
+\begin{scope}[shift={(4.8,0)}]
+\foreach \x/\v/\p in {0/10/above,0.3/20/below,1.0/30/above,1.6/40/below} {\draw (\x,-1) -- (\x,1); \node[\p] at (\x,\ifnum\pdfstrcmp{\p}{above}=0 1\else -1\fi) {\scriptsize \v\,V};}
+\fill (0,0) circle (1.5pt) node[left]{$A$}; \fill (1.6,0) circle (1.5pt) node[right]{$B$}; \node at (0.8,-1.7) {III};
+\end{scope}
+% IV
+\begin{scope}[shift={(7.2,0)}]
+\foreach \r/\v/\a in {0.7/10/-50,1.0/20/50,1.3/30/-50,1.75/40/50} {\draw (-0.3,0) ++(-45:\r) arc (-45:45:\r); \node at ($(-0.3,0)+(\a:\r+0.3)$) {\scriptsize \v\,V};}
+\fill ($(-0.3,0)+(0.7,0)$) circle (1.5pt) node[left]{$A$}; \fill ($(-0.3,0)+(1.75,0)$) circle (1.5pt) node[right]{$B$}; \node at (0.6,-1.7) {IV};
+\end{scope}
+\end{tikzpicture}
