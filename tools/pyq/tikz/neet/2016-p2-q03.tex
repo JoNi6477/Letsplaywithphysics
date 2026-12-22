@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\draw (0,0) circle (1.8); \fill (0,0) circle (1.5pt) node[below left]{$O$};
+\draw (0,0) -- (155:1.8) node[midway,above]{$R$};
+\coordinate (P) at (75:1.8); \draw[pattern=north east lines,pattern color=ink] (P) circle (0.22);
+\draw (0,0) -- (P); \draw[vec] (P) -- ++(0,-1.5) node[right]{$a$};
+\draw ($(P)+(0,-0.6)$) arc (-90:-105:0.6); \node at ($(P)+(-0.15,-0.85)$) {\small $30^\circ$};
+\draw[->] (60:2.05) arc (60:20:2.05);
+\end{tikzpicture}

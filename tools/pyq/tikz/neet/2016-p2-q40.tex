@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\draw (0,0) -- (0,0.85); \draw (0,1.15) -- (0,2.4) to[R,l={$R_1 = 2\,\Omega$}] (2,2.4) -- (4,2.4);
+\draw[line width=2pt] (-0.15,0.85) -- (0.15,0.85); \draw[line width=0.9pt] (-0.3,1.15) -- (0.3,1.15); \node[left] at (-0.3,1) {$10$ V};
+\draw (2,2.4) to[D,l=$D_1$,invert] (2,1.2) to[R,l={$R_2 = 3\,\Omega$}] (2,0);
+\draw (4,2.4) to[D,l=$D_2$] (4,1.2) to[R,l={$R_3 = 2\,\Omega$}] (4,0) -- (0,0);
+\end{tikzpicture}
