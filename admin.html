@@ -54,7 +54,7 @@
 
     <div id="content" hidden>
       <h1>Admin panel</h1>
-      <p class="lead">Manage students, their access, and the plans you sell.</p>
+      <p class="lead">Manage students, their access, their mock test results, and the plans you sell.</p>
       <div class="msg" id="msg" hidden role="status"></div>
 
       <section class="section">
@@ -80,6 +80,25 @@
           <table>
             <thead><tr><th>Student</th><th>Phone</th><th>Joined</th><th>Access</th><th></th></tr></thead>
             <tbody id="students"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Mock test results</h2>
+          <button class="btn btn-ghost btn-sm" onclick="downloadResults()">Download CSV</button>
+        </div>
+        <div class="toolbar">
+          <input class="input" type="search" id="res-search" placeholder="Search student…" aria-label="Search results by student">
+          <select class="input" id="res-test" style="max-width:320px;" aria-label="Filter results by test"></select>
+          <label class="small" style="display:flex; align-items:center; gap:6px; white-space:nowrap;"><input type="checkbox" id="res-hide-me" checked> Hide my own test runs</label>
+        </div>
+        <p class="muted small" id="res-summary" style="margin-bottom:10px;"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Correct / Wrong / Skipped</th><th>Time</th><th>Submitted</th><th></th></tr></thead>
+            <tbody id="results"></tbody>
           </table>
         </div>
       </section>
@@ -143,7 +162,7 @@
   <script src="js/supabase-config.js?v=20261203"></script>
   <script src="js/account.js?v=20261203"></script>
   <script>
-    let me = null, students = [], plans = [], enrollments = [], grantFor = null;
+    let me = null, students = [], plans = [], enrollments = [], attempts = [], grantFor = null;
     const DAY = 24 * 60 * 60 * 1000;
 
     async function init() {
@@ -194,15 +213,16 @@
     });
 
     async function reload() {
-      const [s, p, e] = await Promise.all([
+      const [s, p, e, a] = await Promise.all([
         sb.from('profiles').select('id, email, full_name, phone, created_at').order('created_at', { ascending: false }),
         sb.from('plans').select('*').order('sort_order'),
-        sb.from('enrollments').select('id, user_id, plan_id, starts_at, expires_at, amount_inr, note, source, created_at, plans(name, unlocks)').order('created_at', { ascending: false })
+        sb.from('enrollments').select('id, user_id, plan_id, starts_at, expires_at, amount_inr, note, source, created_at, plans(name, unlocks)').order('created_at', { ascending: false }),
+        sb.from('attempts').select('id, user_id, test_id, score, max_score, correct, wrong, skipped, time_taken_sec, submitted_at, tests(title, exam)').order('submitted_at', { ascending: false })
       ]);
-      const failed = [s, p, e].find(r => r.error);
+      const failed = [s, p, e, a].find(r => r.error);
       if (failed) { showMessage($('msg'), 'Could not load data: ' + friendlyError(failed.error), 'error'); return; }
-      students = s.data; plans = p.data; enrollments = e.data;
-      renderStats(); renderStudents(); renderPlans(); renderRecent();
+      students = s.data; plans = p.data; enrollments = e.data; attempts = a.data;
+      renderStats(); renderStudents(); renderTestFilter(); renderResults(); renderPlans(); renderRecent();
     }
 
     const enrollmentsOf = id => enrollments.filter(e => e.user_id === id);
@@ -247,6 +267,71 @@
     }
     $('search').addEventListener('input', renderStudents);
     $('filter').addEventListener('change', renderStudents);
+
+    // ── Mock test results ──
+    const studentName = id => { const st = students.find(x => x.id === id); return st ? (st.full_name || st.email) : '(deleted account)'; };
+    const formatDateTime = d => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const formatMinutes = sec => sec == null ? '—' : `${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, '0')} s`;
+
+    function renderTestFilter() {
+      const sel = $('res-test'), keep = sel.value;
+      const tests = [...new Map(attempts.map(a => [a.test_id, a.tests?.title || 'Test'])).entries()];
+      sel.innerHTML = '<option value="all">All tests</option>' + tests.map(([id, title]) =>
+        `<option value="${id}">${escapeHtml(title)} (${attempts.filter(a => a.test_id === id).length})</option>`).join('');
+      if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+    }
+
+    function filteredResults() {
+      const q = $('res-search').value.trim().toLowerCase();
+      const test = $('res-test').value, hideMe = $('res-hide-me').checked;
+      return attempts.filter(a => (!hideMe || a.user_id !== me.id) && (test === 'all' || a.test_id === test) &&
+        (!q || studentName(a.user_id).toLowerCase().includes(q)));
+    }
+
+    function renderResults() {
+      const rows = filteredResults();
+      if (!rows.length) {
+        $('res-summary').textContent = '';
+        $('results').innerHTML = '<tr><td colspan="7" class="empty">No results yet.</td></tr>';
+        return;
+      }
+      const pct = a => a.max_score ? a.score / a.max_score * 100 : 0;
+      const avg = rows.reduce((n, a) => n + pct(a), 0) / rows.length;
+      const best = rows.reduce((b, a) => pct(a) > pct(b) ? a : b);
+      const people = new Set(rows.map(a => a.user_id)).size;
+      $('res-summary').textContent = `${rows.length} attempt${rows.length === 1 ? '' : 's'} by ${people} student${people === 1 ? '' : 's'} · average ${Math.round(avg)}% · best ${best.score} / ${best.max_score} (${studentName(best.user_id)})`;
+      $('results').innerHTML = rows.map(a => `
+        <tr>
+          <td class="small"><b>${escapeHtml(studentName(a.user_id))}</b></td>
+          <td class="small">${escapeHtml(a.tests?.title || '—')}</td>
+          <td><b>${a.score}</b> <span class="muted small">/ ${a.max_score}</span></td>
+          <td class="small"><span style="color:var(--green);">${a.correct}</span> / <span style="color:var(--red);">${a.wrong}</span> / <span class="muted">${a.skipped}</span></td>
+          <td class="small muted">${formatMinutes(a.time_taken_sec)}</td>
+          <td class="small muted">${formatDateTime(a.submitted_at)}</td>
+          <td><a class="btn btn-ghost btn-sm" href="mocktest.html?review=${a.id}" target="_blank" rel="noopener">Review</a></td>
+        </tr>`).join('');
+    }
+    $('res-search').addEventListener('input', renderResults);
+    $('res-test').addEventListener('change', renderResults);
+    $('res-hide-me').addEventListener('change', renderResults);
+
+    function downloadResults() {
+      const rows = filteredResults();
+      if (!rows.length) { showMessage($('msg'), 'There are no results to download.', 'error'); return; }
+      const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [['Student', 'Email', 'Test', 'Score', 'Max score', 'Correct', 'Wrong', 'Skipped', 'Time (min)', 'Submitted']]
+        .concat(rows.map(a => {
+          const st = students.find(x => x.id === a.user_id);
+          return [studentName(a.user_id), st?.email, a.tests?.title, a.score, a.max_score, a.correct, a.wrong, a.skipped,
+                  a.time_taken_sec == null ? '' : (a.time_taken_sec / 60).toFixed(1), formatDateTime(a.submitted_at)];
+        }));
+      const blob = new Blob(['\ufeff' + lines.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `mock-test-results-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
 
     // ── Give access ──
     function openGrant(userId) {
